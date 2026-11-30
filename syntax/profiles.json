@@ -1,0 +1,49 @@
+[
+  {
+    "id": "natural",
+    "name": "Natural language",
+    "adapter": "natural"
+  },
+  {
+    "id": "krea2",
+    "name": "Krea2 — descriptive",
+    "adapter": "natural",
+    "style": "descriptive"
+  },
+  {
+    "id": "flux",
+    "name": "FLUX — concise natural",
+    "adapter": "natural",
+    "style": "concise"
+  },
+  {
+    "id": "tags",
+    "name": "Classic tags / Perchance",
+    "adapter": "tags"
+  },
+  {
+    "id": "danbooru",
+    "name": "Illustrious — tag-oriented",
+    "adapter": "danbooru"
+  },
+  {
+    "id": "hybrid",
+    "name": "Hybrid",
+    "adapter": "hybrid"
+  },
+  {
+    "id": "minimal",
+    "name": "Minimal",
+    "adapter": "minimal"
+  },
+  {
+    "id": "midjourney",
+    "name": "Midjourney",
+    "adapter": "midjourney"
+  },
+  {
+    "id": "json",
+    "name": "Structured JSON",
+    "adapter": "json"
+  }
+]

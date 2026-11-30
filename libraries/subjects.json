@@ -1,0 +1,313 @@
+[
+  {
+    "id": "traveler",
+    "type": "human",
+    "singular": "an adult traveler",
+    "plural": "adult travelers",
+    "tags": [
+      "traveler"
+    ],
+    "genres": [
+      "all"
+    ],
+    "exclude": [
+      "alien",
+      "mars",
+      "orbital"
+    ],
+    "outfits": [
+      "weatherproof hiking clothes",
+      "a practical layered travel outfit",
+      "a hooded expedition jacket"
+    ],
+    "actions": [
+      "surveying the terrain",
+      "studying a distant landmark",
+      "following a route through the landscape"
+    ]
+  },
+  {
+    "id": "explorer",
+    "type": "human",
+    "singular": "an adult explorer",
+    "plural": "adult explorers",
+    "tags": [
+      "explorer"
+    ],
+    "genres": [
+      "all"
+    ],
+    "exclude": [
+      "alien",
+      "mars",
+      "orbital"
+    ],
+    "outfits": [
+      "practical field clothing and a small backpack",
+      "rugged expedition gear",
+      "a weathered field jacket"
+    ],
+    "actions": [
+      "examining the surroundings",
+      "documenting an unusual formation",
+      "searching for a safe route"
+    ]
+  },
+  {
+    "id": "scout",
+    "type": "human",
+    "singular": "an adult scout",
+    "plural": "adult scouts",
+    "tags": [
+      "scout"
+    ],
+    "genres": [
+      "grounded",
+      "fantasy"
+    ],
+    "outfits": [
+      "a weathered cloak over practical travel garments",
+      "layered leather and woven travel clothing",
+      "a heavy wool cloak"
+    ],
+    "actions": [
+      "watching the horizon",
+      "inspecting an ancient trail",
+      "approaching a landmark"
+    ]
+  },
+  {
+    "id": "astronaut",
+    "type": "human",
+    "singular": "an adult astronaut",
+    "plural": "adult astronauts",
+    "tags": [
+      "astronaut",
+      "spacesuit"
+    ],
+    "genres": [
+      "scifi"
+    ],
+    "outfits": [
+      "a sealed expedition spacesuit",
+      "a reinforced pressure suit with a clear visor",
+      "a compact environmental suit"
+    ],
+    "actions": [
+      "surveying the terrain",
+      "collecting environmental measurements",
+      "inspecting a distant structure"
+    ]
+  },
+  {
+    "id": "robot",
+    "type": "machine",
+    "singular": "an autonomous survey robot",
+    "plural": "autonomous survey robots",
+    "tags": [
+      "robot"
+    ],
+    "genres": [
+      "scifi",
+      "surreal"
+    ],
+    "outfits": [
+      "weathered metal panels and optical sensors",
+      "compact articulated limbs and a sensor array",
+      "a rugged modular frame"
+    ],
+    "actions": [
+      "scanning the environment",
+      "crossing the terrain",
+      "monitoring an unusual formation"
+    ]
+  },
+  {
+    "id": "rover",
+    "type": "vehicle",
+    "singular": "a rugged expedition rover",
+    "plural": "rugged expedition rovers",
+    "tags": [
+      "rover",
+      "vehicle"
+    ],
+    "genres": [
+      "scifi",
+      "realistic"
+    ],
+    "exclude": [
+      "crystal",
+      "rainforest",
+      "fjord",
+      "karst",
+      "volcanic",
+      "alpine",
+      "polar"
+    ],
+    "outfits": [
+      "dust-covered bodywork and large wheels",
+      "a compact all-terrain chassis",
+      "a weathered utility frame"
+    ],
+    "actions": [
+      "traversing a clear route",
+      "standing at a safe observation point",
+      "approaching a distant landmark"
+    ]
+  },
+  {
+    "id": "dragon",
+    "type": "creature",
+    "singular": "a winged dragon",
+    "plural": "winged dragons",
+    "tags": [
+      "dragon"
+    ],
+    "genres": [
+      "fantasy"
+    ],
+    "outfits": [
+      "dark overlapping scales and broad membranous wings",
+      "pale mineral-colored scales and long wings",
+      "weathered scales and a narrow crest"
+    ],
+    "actions": [
+      "watching the terrain from a ledge",
+      "resting beside a monumental formation",
+      "moving through the open surroundings"
+    ]
+  },
+  {
+    "id": "spirit",
+    "type": "creature",
+    "singular": "a luminous ethereal creature",
+    "plural": "luminous ethereal creatures",
+    "tags": [
+      "fantasy creature"
+    ],
+    "genres": [
+      "fantasy",
+      "surreal"
+    ],
+    "outfits": [
+      "a translucent silhouette edged with light",
+      "flowing luminous filaments",
+      "a softly glowing mineral-like form"
+    ],
+    "actions": [
+      "drifting near an ancient landmark",
+      "observing the surroundings",
+      "emerging from a shadowed recess"
+    ]
+  },
+  {
+    "id": "deer",
+    "type": "animal",
+    "singular": "a wild deer",
+    "plural": "wild deer",
+    "tags": [
+      "deer"
+    ],
+    "genres": [
+      "realistic",
+      "grounded",
+      "fantasy"
+    ],
+    "worlds": [
+      "alpine",
+      "temperate",
+      "forest-ruins",
+      "giant-forest",
+      "karst"
+    ],
+    "outfits": [
+      "a natural brown coat",
+      "a muted seasonal coat",
+      "a tawny coat with pale markings"
+    ],
+    "actions": [
+      "standing alert near vegetation",
+      "moving quietly through the landscape",
+      "pausing at the edge of a clearing"
+    ]
+  },
+  {
+    "id": "bird",
+    "type": "animal",
+    "singular": "a large wild bird",
+    "plural": "large wild birds",
+    "tags": [
+      "bird"
+    ],
+    "genres": [
+      "realistic",
+      "grounded",
+      "fantasy"
+    ],
+    "exclude": [
+      "crystal"
+    ],
+    "outfits": [
+      "dark layered feathers",
+      "pale feathers with dark wing tips",
+      "mottled natural plumage"
+    ],
+    "actions": [
+      "gliding above the landscape",
+      "perching on a natural ledge",
+      "circling a distant landmark"
+    ]
+  },
+  {
+    "id": "researcher",
+    "type": "human",
+    "singular": "an adult field researcher",
+    "plural": "adult field researchers",
+    "tags": [
+      "scientist"
+    ],
+    "genres": [
+      "realistic",
+      "scifi"
+    ],
+    "exclude": [
+      "alien",
+      "mars",
+      "orbital"
+    ],
+    "outfits": [
+      "technical field gear",
+      "a practical outdoor jacket",
+      "a layered expedition uniform"
+    ],
+    "actions": [
+      "recording observations",
+      "checking field instruments",
+      "examining the terrain"
+    ]
+  },
+  {
+    "id": "machine",
+    "type": "machine",
+    "singular": "a monumental maintenance automaton",
+    "plural": "monumental maintenance automatons",
+    "tags": [
+      "robot",
+      "giant robot"
+    ],
+    "genres": [
+      "scifi",
+      "surreal"
+    ],
+    "outfits": [
+      "aged industrial plating",
+      "a broad mechanical frame with recessed lights",
+      "weathered ceramic and metal panels"
+    ],
+    "actions": [
+      "standing beside infrastructure",
+      "inspecting the surrounding structures",
+      "moving slowly across an open area"
+    ]
+  }
+]
