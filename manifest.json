@@ -1,0 +1,7 @@
+{
+  "name": "Endy Idea Studio",
+  "version": "0.1.0",
+  "schemaVersion": 1,
+  "libraries": {"worlds":"libraries/worlds.json","visuals":"libraries/visuals.json","subjects":"libraries/subjects.json"},
+  "profiles":"syntax/profiles.json"
+}

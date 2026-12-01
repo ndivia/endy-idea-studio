@@ -1,0 +1,819 @@
+[
+  {
+    "id": "alpine",
+    "genre": "realistic",
+    "geography": "a deep alpine valley carved by ancient glaciers",
+    "terrain": [
+      "steep granite slopes",
+      "jagged limestone ridges",
+      "glacial moraines"
+    ],
+    "water": [
+      "a turquoise glacial lake",
+      "a braided river fed by snowmelt",
+      "a chain of small tarns"
+    ],
+    "foreground": [
+      "weathered boulders and alpine grasses",
+      "a rocky ledge dotted with wildflowers",
+      "dwarf pines beside a scree slope"
+    ],
+    "background": [
+      "snow-streaked summits",
+      "overlapping mountain ridges",
+      "a high glacial cirque"
+    ],
+    "landmarks": [
+      "a remote stone refuge",
+      "a waterfall descending from a hanging valley",
+      "an exposed ridge above the valley"
+    ],
+    "traces": [
+      "an old footpath zigzags up the slope",
+      "traces of an abandoned mining trail",
+      "clouds reveal the upper peaks"
+    ],
+    "tags": [
+      "mountain",
+      "valley",
+      "lake",
+      "scenery"
+    ]
+  },
+  {
+    "id": "fjord",
+    "genre": "realistic",
+    "geography": "a deep coastal fjord between glacially carved mountains",
+    "terrain": [
+      "steep rock walls",
+      "rounded glacial rock surfaces",
+      "moss-covered terraces"
+    ],
+    "water": [
+      "dark seawater with tidal ripples",
+      "a narrow inlet fed by mountain streams",
+      "a quiet fjord with reflected peaks"
+    ],
+    "foreground": [
+      "wet coastal rocks",
+      "windswept grasses",
+      "a stony shore"
+    ],
+    "background": [
+      "distant coastal mountains",
+      "a narrow opening toward the sea",
+      "overlapping headlands"
+    ],
+    "landmarks": [
+      "a small lighthouse",
+      "a remote fishing hamlet",
+      "waterfalls spilling down the cliffs"
+    ],
+    "traces": [
+      "a weathered jetty stands above the tide",
+      "an old boathouse leans toward the water",
+      "seabirds circle the distant cliffs"
+    ],
+    "tags": [
+      "fjord",
+      "mountain",
+      "ocean",
+      "scenery"
+    ]
+  },
+  {
+    "id": "desert",
+    "genre": "realistic",
+    "geography": "an immense arid basin shaped by wind and intermittent floods",
+    "terrain": [
+      "layered sandstone mesas",
+      "eroded rock spires",
+      "pale salt flats edged by escarpments"
+    ],
+    "water": [
+      "dry braided channels",
+      "a distant seasonal salt lake",
+      "a narrow spring-fed oasis"
+    ],
+    "foreground": [
+      "rippled sand and scattered stones",
+      "cracked clay and sparse desert shrubs",
+      "sun-bleached sandstone slabs"
+    ],
+    "background": [
+      "distant mesas fading into dust",
+      "a broad escarpment",
+      "a chain of low arid mountains"
+    ],
+    "landmarks": [
+      "a natural stone arch",
+      "an abandoned caravan stop",
+      "a solitary weathered rock tower"
+    ],
+    "traces": [
+      "old tracks fade into the sand",
+      "wind exposes fragments of a buried road",
+      "a dry channel winds toward the basin"
+    ],
+    "tags": [
+      "desert",
+      "canyon",
+      "rock",
+      "scenery"
+    ]
+  },
+  {
+    "id": "volcanic",
+    "genre": "realistic",
+    "geography": "a rugged volcanic coastline",
+    "terrain": [
+      "hexagonal basalt columns",
+      "black lava terraces",
+      "steep volcanic cliffs"
+    ],
+    "water": [
+      "ocean swells breaking against the rocks",
+      "tidal pools reflecting the sky",
+      "foamy water in a narrow inlet"
+    ],
+    "foreground": [
+      "black sand and smooth pebbles",
+      "wet basalt slabs",
+      "sparse salt-tolerant grasses"
+    ],
+    "background": [
+      "offshore volcanic stacks",
+      "a distant headland",
+      "dark coastal mountains"
+    ],
+    "landmarks": [
+      "a natural basalt arch",
+      "a solitary sea stack",
+      "a narrow path above the cliffs"
+    ],
+    "traces": [
+      "waves carve deep channels in the rock",
+      "a ruined coastal shelter overlooks the sea",
+      "spray drifts across the lower terraces"
+    ],
+    "tags": [
+      "volcano",
+      "ocean",
+      "cliff",
+      "scenery"
+    ]
+  },
+  {
+    "id": "rainforest",
+    "genre": "realistic",
+    "geography": "a vast tropical rainforest basin",
+    "terrain": [
+      "deeply weathered hills",
+      "forested river terraces",
+      "limestone outcrops rising above the canopy"
+    ],
+    "water": [
+      "a broad meandering river",
+      "a cascade fed by seasonal rainfall",
+      "a network of narrow forest streams"
+    ],
+    "foreground": [
+      "large ferns and exposed roots",
+      "mossy trunks and wet leaf litter",
+      "an elevated ledge under dense foliage"
+    ],
+    "background": [
+      "an endless canopy fading into haze",
+      "forested ridges",
+      "distant limestone towers"
+    ],
+    "landmarks": [
+      "a giant emergent tree",
+      "a natural limestone bridge",
+      "a waterfall hidden between ridges"
+    ],
+    "traces": [
+      "vines reclaim an old trail",
+      "fallen trunks form a natural crossing",
+      "fog rises from the canopy"
+    ],
+    "tags": [
+      "rainforest",
+      "forest",
+      "river",
+      "scenery"
+    ]
+  },
+  {
+    "id": "polar",
+    "genre": "realistic",
+    "geography": "a remote polar landscape at the edge of an ice sheet",
+    "terrain": [
+      "blue ice ridges",
+      "wind-sculpted snowfields",
+      "exposed dark nunataks"
+    ],
+    "water": [
+      "a frozen meltwater channel",
+      "an ice-covered coastal inlet",
+      "a narrow lead of dark open water"
+    ],
+    "foreground": [
+      "wind-packed snow",
+      "fractured blue ice",
+      "exposed rock dusted with snow"
+    ],
+    "background": [
+      "distant ice cliffs",
+      "a pale mountain range",
+      "a vast ice sheet merging with the horizon"
+    ],
+    "landmarks": [
+      "an immense glacier face",
+      "an isolated research shelter",
+      "a natural ice arch"
+    ],
+    "traces": [
+      "old survey markers protrude from the snow",
+      "drifting snow softens an abandoned track",
+      "crevasses expose deep blue layers"
+    ],
+    "tags": [
+      "snow",
+      "ice",
+      "glacier",
+      "scenery"
+    ]
+  },
+  {
+    "id": "karst",
+    "genre": "realistic",
+    "geography": "a broad karst landscape shaped by dissolving limestone",
+    "terrain": [
+      "limestone towers",
+      "steep forested sinkhole walls",
+      "rounded rocky pinnacles"
+    ],
+    "water": [
+      "a clear river emerging from a cave",
+      "a quiet spring-fed pool",
+      "a meandering stream between towers"
+    ],
+    "foreground": [
+      "moss-covered limestone",
+      "grasses beside a rocky path",
+      "exposed roots and pale stones"
+    ],
+    "background": [
+      "successive limestone ridges",
+      "mist-filled hollows",
+      "distant forested pinnacles"
+    ],
+    "landmarks": [
+      "a huge cave mouth",
+      "a natural limestone arch",
+      "a small hilltop shrine"
+    ],
+    "traces": [
+      "an old stone path descends toward the spring",
+      "vegetation grows through a collapsed arch",
+      "a stream disappears underground"
+    ],
+    "tags": [
+      "mountain",
+      "cave",
+      "river",
+      "scenery"
+    ]
+  },
+  {
+    "id": "temperate",
+    "genre": "realistic",
+    "geography": "a rolling temperate countryside crossed by wooded valleys",
+    "terrain": [
+      "gentle grassy hills",
+      "layered river terraces",
+      "low rocky ridges"
+    ],
+    "water": [
+      "a winding stream",
+      "a placid lake",
+      "a river passing through wet meadows"
+    ],
+    "foreground": [
+      "wildflowers along a hedgerow",
+      "a weathered wooden fence",
+      "tall meadow grasses"
+    ],
+    "background": [
+      "distant wooded hills",
+      "patchwork fields",
+      "a hazy low mountain range"
+    ],
+    "landmarks": [
+      "a stone bridge",
+      "an isolated farmhouse",
+      "a ruined hilltop tower"
+    ],
+    "traces": [
+      "old field boundaries trace the slopes",
+      "an overgrown lane leads toward the hills",
+      "a disused mill stands beside the stream"
+    ],
+    "tags": [
+      "countryside",
+      "hill",
+      "field",
+      "scenery"
+    ]
+  },
+  {
+    "id": "canyon-city",
+    "genre": "grounded",
+    "geography": "a colossal canyon inhabited by an ancient cliff-dwelling civilization",
+    "terrain": [
+      "layered sandstone escarpments",
+      "steep granite walls",
+      "terraced rock faces"
+    ],
+    "water": [
+      "a river winding along the canyon floor",
+      "cascades fed by highland streams",
+      "a deep reservoir behind a natural rock barrier"
+    ],
+    "foreground": [
+      "carved stone stairs",
+      "weathered parapets",
+      "scattered rock fragments and hardy shrubs"
+    ],
+    "background": [
+      "overlapping canyon walls",
+      "distant upland ridges",
+      "a narrow opening toward the horizon"
+    ],
+    "landmarks": [
+      "a citadel carved into the cliff",
+      "a monumental bridge network",
+      "a fortified gate spanning a narrow gorge"
+    ],
+    "traces": [
+      "old aqueducts trace the cliff",
+      "abandoned terraces show signs of erosion",
+      "a broken bridge reveals an earlier settlement"
+    ],
+    "tags": [
+      "canyon",
+      "ancient architecture",
+      "bridge",
+      "fantasy"
+    ]
+  },
+  {
+    "id": "forest-ruins",
+    "genre": "grounded",
+    "geography": "an immense temperate forest reclaiming a forgotten civilization",
+    "terrain": [
+      "moss-covered granite outcrops",
+      "forested terraces",
+      "gently eroded rocky hills"
+    ],
+    "water": [
+      "a clear stream flowing past ruins",
+      "a small lake in a forest hollow",
+      "springs emerging between roots"
+    ],
+    "foreground": [
+      "fern-covered stone blocks",
+      "tangled roots across an old road",
+      "moss and fallen leaves"
+    ],
+    "background": [
+      "layered woodland ridges",
+      "forested cliffs",
+      "a distant canopy disappearing into mist"
+    ],
+    "landmarks": [
+      "a ruined stone observatory",
+      "a monumental abandoned gate",
+      "a collapsed temple complex"
+    ],
+    "traces": [
+      "roots split ancient masonry",
+      "a weathered road vanishes into trees",
+      "stone foundations emerge beneath the moss"
+    ],
+    "tags": [
+      "forest",
+      "ruins",
+      "moss",
+      "fantasy"
+    ]
+  },
+  {
+    "id": "terraces",
+    "genre": "grounded",
+    "geography": "a vast mountain amphitheater occupied by terraced settlements",
+    "terrain": [
+      "stepped mountain slopes",
+      "layered slate cliffs",
+      "rocky ridges"
+    ],
+    "water": [
+      "gravity-fed irrigation channels",
+      "a river below the terraces",
+      "a series of cisterns and small waterfalls"
+    ],
+    "foreground": [
+      "stone retaining walls",
+      "a worn stairway",
+      "wild grasses beside cultivated terraces"
+    ],
+    "background": [
+      "distant mountain ranges",
+      "forested ridges",
+      "a high pass between peaks"
+    ],
+    "landmarks": [
+      "a hilltop fortress",
+      "an ancient terraced city",
+      "a monumental aqueduct"
+    ],
+    "traces": [
+      "abandoned terraces contrast with restored channels",
+      "old stairs connect different elevations",
+      "traces of older walls remain beneath new masonry"
+    ],
+    "tags": [
+      "mountain",
+      "architecture",
+      "terraces",
+      "fantasy"
+    ]
+  },
+  {
+    "id": "floating",
+    "genre": "fantasy",
+    "geography": "a realm of floating islands suspended above an ocean of clouds",
+    "terrain": [
+      "fractured rock islands with exposed mineral layers",
+      "suspended plateaus",
+      "jagged floating stone spires"
+    ],
+    "water": [
+      "waterfalls falling from island lakes into the cloud sea",
+      "streams flowing along suspended terraces",
+      "pools spilling over floating cliffs"
+    ],
+    "foreground": [
+      "a rocky island edge covered in grass",
+      "a weathered stone platform",
+      "roots dangling from an island rim"
+    ],
+    "background": [
+      "distant floating islands fading into clouds",
+      "a vast cloud ocean",
+      "suspended mountain fragments"
+    ],
+    "landmarks": [
+      "a bridge linking two floating islands",
+      "a colossal tree rooted in levitating rock",
+      "a citadel on a suspended plateau"
+    ],
+    "traces": [
+      "broken bridge fragments drift below their original span",
+      "ruins on smaller islands hint at an older world",
+      "luminous mineral veins support the suspended terrain"
+    ],
+    "tags": [
+      "floating island",
+      "clouds",
+      "waterfall",
+      "fantasy"
+    ]
+  },
+  {
+    "id": "giant-forest",
+    "genre": "fantasy",
+    "geography": "a primeval forest of impossibly enormous trees",
+    "terrain": [
+      "deep root-carved ravines",
+      "moss-covered hills",
+      "terraces formed by intertwined roots"
+    ],
+    "water": [
+      "streams flowing between giant roots",
+      "waterfalls from high forest terraces",
+      "pools reflecting luminous foliage"
+    ],
+    "foreground": [
+      "fern thickets and monumental roots",
+      "a ledge overlooking the forest floor",
+      "fallen leaves larger than a doorway"
+    ],
+    "background": [
+      "towering tree trunks fading into haze",
+      "overlapping immense canopies",
+      "distant tree crowns above the mist"
+    ],
+    "landmarks": [
+      "a city built into a colossal tree",
+      "a natural arch of intertwined roots",
+      "a luminous sacred tree"
+    ],
+    "traces": [
+      "old rope bridges hang between trunks",
+      "abandoned platforms are swallowed by bark",
+      "roots lift the remains of stone streets"
+    ],
+    "tags": [
+      "giant tree",
+      "forest",
+      "fantasy",
+      "scenery"
+    ]
+  },
+  {
+    "id": "crystal",
+    "genre": "fantasy",
+    "geography": "a vast cavern system filled with luminous mineral growths",
+    "terrain": [
+      "enormous crystal clusters",
+      "layered limestone walls",
+      "fractured crystalline terraces"
+    ],
+    "water": [
+      "still underground pools",
+      "mineral-rich streams",
+      "waterfalls descending through ceiling fissures"
+    ],
+    "foreground": [
+      "translucent crystal fragments",
+      "wet stone ledges",
+      "shallow reflective pools"
+    ],
+    "background": [
+      "distant cavern vaults",
+      "successive crystal chambers",
+      "pillars dissolving into mineral haze"
+    ],
+    "landmarks": [
+      "a colossal crystal formation",
+      "a suspended stone temple",
+      "an underground crystalline arch"
+    ],
+    "traces": [
+      "older mineral layers cover abandoned stairways",
+      "light emerges from deep mineral veins",
+      "broken pathways disappear into the cavern"
+    ],
+    "tags": [
+      "cave",
+      "crystal",
+      "underground",
+      "fantasy"
+    ]
+  },
+  {
+    "id": "alien",
+    "genre": "scifi",
+    "geography": "a remote extraterrestrial plateau beneath an unfamiliar sky",
+    "terrain": [
+      "dark volcanic ridges",
+      "weathered mineral terraces",
+      "impact-fractured rock plains"
+    ],
+    "water": [
+      "dry channels cut into mineral deposits",
+      "shallow brine pools in sheltered basins",
+      "a frozen volatile-rich basin"
+    ],
+    "foreground": [
+      "angular mineral fragments",
+      "dust-covered rock slabs",
+      "unusual crystalline deposits"
+    ],
+    "background": [
+      "distant impact mountains",
+      "successive rocky ridges",
+      "a vast impact basin"
+    ],
+    "landmarks": [
+      "an abandoned survey station",
+      "a gigantic alien monolith",
+      "an autonomous mining installation"
+    ],
+    "traces": [
+      "old robotic tracks cross the plain",
+      "weathered instruments point toward the horizon",
+      "mineral dust covers forgotten machinery"
+    ],
+    "tags": [
+      "alien planet",
+      "rocky landscape",
+      "science fiction"
+    ]
+  },
+  {
+    "id": "orbital",
+    "genre": "scifi",
+    "geography": "the interior of an immense rotating orbital habitat",
+    "terrain": [
+      "engineered terraces",
+      "curved structural ribs",
+      "artificial rocky embankments"
+    ],
+    "water": [
+      "a canal running along the inner surface",
+      "a series of managed reservoirs",
+      "a river following the habitat curvature"
+    ],
+    "foreground": [
+      "maintenance platforms and planted terraces",
+      "a railing above a curved valley",
+      "weathered artificial stone"
+    ],
+    "background": [
+      "the habitat interior curves overhead",
+      "distant structural ribs frame the horizon",
+      "the opposite inner surface rises into view"
+    ],
+    "landmarks": [
+      "a monumental central transit hub",
+      "a suspended garden city",
+      "a vast observation window"
+    ],
+    "traces": [
+      "disused service tracks cross the terraces",
+      "lights remain active in an abandoned district",
+      "vegetation reclaims maintenance passages"
+    ],
+    "tags": [
+      "space habitat",
+      "megastructure",
+      "science fiction"
+    ]
+  },
+  {
+    "id": "posthuman",
+    "genre": "scifi",
+    "geography": "a monumental abandoned coastal megacity partially reclaimed by nature",
+    "terrain": [
+      "colossal concrete terraces",
+      "collapsed infrastructure",
+      "artificial cliffs above the coast"
+    ],
+    "water": [
+      "flooded avenues connected to the sea",
+      "a river redirected through ruined infrastructure",
+      "tidal water filling lower districts"
+    ],
+    "foreground": [
+      "weathered concrete and wild grasses",
+      "broken pavement and exposed reinforcement",
+      "an elevated service walkway"
+    ],
+    "background": [
+      "vast towers disappearing into haze",
+      "industrial structures stretching along the coast",
+      "immense viaducts crossing the skyline"
+    ],
+    "landmarks": [
+      "a ruined orbital elevator base",
+      "an enormous abandoned transit terminal",
+      "a colossal seawall"
+    ],
+    "traces": [
+      "plants grow through empty streets",
+      "an old transport line ends above the water",
+      "corrosion traces the former waterline"
+    ],
+    "tags": [
+      "city ruins",
+      "megastructure",
+      "post-apocalypse",
+      "science fiction"
+    ]
+  },
+  {
+    "id": "mars",
+    "genre": "scifi",
+    "geography": "a vast cold desert basin on a colonized rocky planet",
+    "terrain": [
+      "iron-rich mesas",
+      "impact ejecta fields",
+      "eroded dusty escarpments"
+    ],
+    "water": [
+      "dry ancient channels",
+      "buried ice exposed along a cliff",
+      "no visible surface water"
+    ],
+    "foreground": [
+      "reddish dust and angular stones",
+      "a weathered rover track",
+      "exposed mineral slabs"
+    ],
+    "background": [
+      "distant crater rims",
+      "hazy mesas",
+      "immense dusty ridges"
+    ],
+    "landmarks": [
+      "a pressurized settlement built into rock",
+      "a remote industrial processing station",
+      "an array of enormous solar collectors"
+    ],
+    "traces": [
+      "abandoned equipment collects dust",
+      "old tracks lead toward sealed habitat entrances",
+      "weathered utility lines follow the basin"
+    ],
+    "tags": [
+      "mars",
+      "desert",
+      "space colony",
+      "science fiction"
+    ]
+  },
+  {
+    "id": "inverted",
+    "genre": "surreal",
+    "geography": "a landscape where an immense ocean hangs vertically above a dry basin",
+    "terrain": [
+      "eroded sandstone platforms",
+      "fractured stone terraces",
+      "impossible cliffs turning toward the sky"
+    ],
+    "water": [
+      "a vertical ocean held in midair",
+      "streams curving upward into the suspended sea",
+      "droplets floating between the ground and the ocean"
+    ],
+    "foreground": [
+      "dry stone and scattered pebbles",
+      "a weathered observation platform",
+      "a cracked path ending at a precipice"
+    ],
+    "background": [
+      "distant dry mountains under the suspended ocean",
+      "a horizon divided by vertical water",
+      "clouds reflected in the upright sea"
+    ],
+    "landmarks": [
+      "a lighthouse facing the vertical ocean",
+      "a stone staircase ascending toward water",
+      "a ruined harbor stranded in the desert"
+    ],
+    "traces": [
+      "ancient mooring posts stand on dry land",
+      "fragments of ships appear suspended in the water",
+      "old roads lead toward the impossible shoreline"
+    ],
+    "tags": [
+      "surreal",
+      "ocean",
+      "desert",
+      "impossible landscape"
+    ]
+  },
+  {
+    "id": "dream",
+    "genre": "surreal",
+    "geography": "a vast dreamlike plain crossed by impossibly large geometric structures",
+    "terrain": [
+      "smooth stone expanses",
+      "fragmented geometric terraces",
+      "rolling hills intersected by straight planes"
+    ],
+    "water": [
+      "a mirror-like pool reflecting impossible geometry",
+      "a ribbon of water passing through solid stone",
+      "no visible water"
+    ],
+    "foreground": [
+      "small stone fragments",
+      "a narrow geometric path",
+      "sparse windblown grass"
+    ],
+    "background": [
+      "endless geometric silhouettes",
+      "a distant horizon interrupted by enormous arches",
+      "layers of impossible structures"
+    ],
+    "landmarks": [
+      "a colossal doorway opening onto a different sky",
+      "an endless staircase",
+      "a monumental suspended ring"
+    ],
+    "traces": [
+      "shadows point toward different horizons",
+      "worn paths terminate at impossible doors",
+      "broken geometric pieces repeat at different scales"
+    ],
+    "tags": [
+      "surreal",
+      "geometric",
+      "scenery"
+    ]
+  }
+]

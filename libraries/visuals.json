@@ -1,0 +1,314 @@
+{
+  "times": [
+    {
+      "id": "dawn",
+      "text": "early dawn",
+      "tags": [
+        "dawn"
+      ],
+      "lights": [
+        "cool diffuse dawn light",
+        "low amber light skimming the terrain",
+        "pale light emerging behind the horizon"
+      ]
+    },
+    {
+      "id": "day",
+      "text": "daylight",
+      "tags": [
+        "day"
+      ],
+      "lights": [
+        "clear directional sunlight",
+        "soft overcast illumination",
+        "high daylight revealing geological textures"
+      ]
+    },
+    {
+      "id": "gold",
+      "text": "late afternoon",
+      "tags": [
+        "sunset"
+      ],
+      "lights": [
+        "warm low-angle sunlight and cool shadows",
+        "golden side lighting revealing surface relief",
+        "long shadows beneath warm sunlight"
+      ]
+    },
+    {
+      "id": "blue",
+      "text": "blue hour",
+      "tags": [
+        "twilight"
+      ],
+      "lights": [
+        "cool diffuse twilight",
+        "soft indigo ambient illumination",
+        "a faint warm glow near the horizon"
+      ]
+    },
+    {
+      "id": "night",
+      "text": "night",
+      "tags": [
+        "night"
+      ],
+      "lights": [
+        "dim starlight with subtle silhouettes",
+        "soft ambient night illumination",
+        "faint reflected light outlining the terrain"
+      ]
+    }
+  ],
+  "weather": [
+    {
+      "text": "clear air with distant atmospheric haze",
+      "tags": [
+        "clear sky"
+      ],
+      "genres": [
+        "all"
+      ],
+      "times": [
+        "all"
+      ],
+      "exclude": []
+    },
+    {
+      "text": "low mist gathering in sheltered hollows",
+      "tags": [
+        "fog"
+      ],
+      "genres": [
+        "all"
+      ],
+      "times": [
+        "all"
+      ],
+      "exclude": [
+        "mars",
+        "orbital"
+      ]
+    },
+    {
+      "text": "high clouds drifting above the horizon",
+      "tags": [
+        "cloud"
+      ],
+      "genres": [
+        "all"
+      ],
+      "times": [
+        "all"
+      ],
+      "exclude": [
+        "crystal",
+        "orbital",
+        "giant-forest"
+      ]
+    },
+    {
+      "text": "layers of windblown mineral dust",
+      "tags": [
+        "dust"
+      ],
+      "genres": [
+        "realistic",
+        "scifi",
+        "surreal"
+      ],
+      "times": [
+        "all"
+      ],
+      "worlds": [
+        "desert",
+        "mars",
+        "alien",
+        "inverted",
+        "dream"
+      ]
+    },
+    {
+      "text": "fine rain softening the distant scenery",
+      "tags": [
+        "rain"
+      ],
+      "genres": [
+        "realistic",
+        "grounded",
+        "fantasy"
+      ],
+      "times": [
+        "dawn",
+        "day",
+        "gold",
+        "blue"
+      ],
+      "exclude": [
+        "desert",
+        "polar",
+        "crystal",
+        "floating"
+      ]
+    },
+    {
+      "text": "drifting snow along the exposed ridges",
+      "tags": [
+        "snow"
+      ],
+      "genres": [
+        "realistic"
+      ],
+      "times": [
+        "all"
+      ],
+      "worlds": [
+        "alpine",
+        "polar",
+        "fjord"
+      ]
+    },
+    {
+      "text": "subtle luminous particles suspended in the air",
+      "tags": [
+        "glowing particles"
+      ],
+      "genres": [
+        "fantasy",
+        "surreal"
+      ],
+      "times": [
+        "all"
+      ],
+      "exclude": []
+    },
+    {
+      "text": "a calm, controlled atmosphere inside the habitat",
+      "tags": [
+        "indoors"
+      ],
+      "genres": [
+        "scifi"
+      ],
+      "times": [
+        "all"
+      ],
+      "worlds": [
+        "orbital"
+      ]
+    },
+    {
+      "text": "thin mineral haze within the cavern",
+      "tags": [
+        "haze"
+      ],
+      "genres": [
+        "fantasy"
+      ],
+      "times": [
+        "all"
+      ],
+      "worlds": [
+        "crystal"
+      ]
+    }
+  ],
+  "compositions": {
+    "landscape": [
+      {
+        "text": "a wide elevated viewpoint with overlapping depth planes",
+        "tags": [
+          "wide shot",
+          "from above"
+        ]
+      },
+      {
+        "text": "a sweeping panorama with a strong diagonal leading into the distance",
+        "tags": [
+          "panorama",
+          "wide shot"
+        ]
+      },
+      {
+        "text": "a low viewpoint emphasizing monumental scale",
+        "tags": [
+          "from below",
+          "wide shot"
+        ]
+      },
+      {
+        "text": "a balanced composition framed by natural foreground elements",
+        "tags": [
+          "wide shot",
+          "depth of field"
+        ]
+      },
+      {
+        "text": "a distant telephoto viewpoint compressing successive layers",
+        "tags": [
+          "telephoto",
+          "wide shot"
+        ]
+      }
+    ],
+    "scene": [
+      {
+        "text": "an environmental wide shot with the subjects integrated into the landscape",
+        "tags": [
+          "wide shot"
+        ]
+      },
+      {
+        "text": "a medium-long shot with a clear foreground subject and expansive surroundings",
+        "tags": [
+          "full body"
+        ]
+      },
+      {
+        "text": "a three-quarter viewpoint with clear spatial separation between the main entities",
+        "tags": [
+          "three-quarter view"
+        ]
+      },
+      {
+        "text": "a low-angle environmental shot emphasizing the scale relationship",
+        "tags": [
+          "from below"
+        ]
+      }
+    ]
+  },
+  "palettes": [
+    {
+      "text": "muted earth tones balanced by cool atmospheric colors",
+      "tags": [
+        "muted colors"
+      ]
+    },
+    {
+      "text": "a restrained palette with a single luminous color accent",
+      "tags": [
+        "limited palette"
+      ]
+    },
+    {
+      "text": "natural color contrasts and subtle tonal gradients",
+      "tags": [
+        "natural colors"
+      ]
+    },
+    {
+      "text": "deep cool shadows contrasted with restrained warm accents",
+      "tags": [
+        "warm and cool colors"
+      ]
+    },
+    {
+      "text": "soft desaturated tones and delicate transitions",
+      "tags": [
+        "desaturated"
+      ]
+    }
+  ]
+}
