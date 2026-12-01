@@ -815,5 +815,268 @@
       "geometric",
       "scenery"
     ]
+  },
+  {
+    "id": "urban",
+    "label": "Urban streets",
+    "genre": "realistic",
+    "geography": "a lived-in urban neighborhood",
+    "terrain": [
+      "a narrow paved street",
+      "a quiet pedestrian square"
+    ],
+    "water": [
+      null
+    ],
+    "landmarks": [
+      "a corner storefront",
+      "a covered arcade"
+    ],
+    "foreground": [
+      "stone paving"
+    ],
+    "background": [
+      "layered building facades",
+      "upper-story windows"
+    ],
+    "traces": [
+      "subtle traces of use"
+    ],
+    "tags": [
+      "urban streets"
+    ]
+  },
+  {
+    "id": "domestic",
+    "label": "Domestic interior",
+    "genre": "realistic",
+    "geography": "a quiet domestic interior",
+    "terrain": [
+      "wooden floorboards",
+      "a pale plaster wall"
+    ],
+    "water": [
+      null
+    ],
+    "landmarks": [
+      "a reading corner",
+      "a broad window"
+    ],
+    "foreground": [
+      "the edge of a wooden table"
+    ],
+    "background": [
+      "a softly blurred bookshelf",
+      "an adjacent doorway"
+    ],
+    "traces": [
+      "subtle traces of use"
+    ],
+    "tags": [
+      "domestic interior"
+    ],
+    "localLight": [
+      "soft window light",
+      "warm light from a shaded lamp"
+    ]
+  },
+  {
+    "id": "market",
+    "label": "Historic market",
+    "genre": "grounded",
+    "geography": "a sheltered market hall in an old town",
+    "terrain": [
+      "worn flagstones",
+      "rough timber beams"
+    ],
+    "water": [
+      null
+    ],
+    "landmarks": [
+      "a merchant's stall",
+      "an arched entrance"
+    ],
+    "foreground": [
+      "woven baskets"
+    ],
+    "background": [
+      "successive timber stalls"
+    ],
+    "traces": [
+      "subtle traces of use"
+    ],
+    "tags": [
+      "historic market"
+    ],
+    "localLight": [
+      "light filtering through high windows",
+      "soft lantern illumination"
+    ]
+  },
+  {
+    "id": "station",
+    "label": "Space station interior",
+    "genre": "scifi",
+    "geography": "the pressurized interior of a space station",
+    "terrain": [
+      "modular floor panels",
+      "ribbed metal bulkheads"
+    ],
+    "water": [
+      null
+    ],
+    "landmarks": [
+      "an observation bay",
+      "a control station"
+    ],
+    "foreground": [
+      "a recessed service hatch"
+    ],
+    "background": [
+      "a curved corridor",
+      "illuminated consoles"
+    ],
+    "traces": [
+      "subtle traces of use"
+    ],
+    "tags": [
+      "space station interior"
+    ],
+    "localLight": [
+      "diffuse overhead panel lighting",
+      "cool reflected console light"
+    ]
+  },
+  {
+    "id": "tabletop",
+    "label": "Tabletop objects",
+    "genre": "realistic",
+    "geography": "a carefully arranged group of ordinary objects",
+    "terrain": [
+      "a weathered wooden tabletop",
+      "a pale linen-covered table"
+    ],
+    "water": [
+      null
+    ],
+    "landmarks": [
+      "a ceramic vessel beside seasonal fruit",
+      "a glass bottle beside an open notebook"
+    ],
+    "foreground": [
+      "a folded cloth"
+    ],
+    "background": [
+      "a neutral wall"
+    ],
+    "traces": [
+      "subtle traces of use"
+    ],
+    "tags": [
+      "tabletop objects"
+    ],
+    "localLight": [
+      "soft directional window light",
+      "a broad diffused light source"
+    ]
+  },
+  {
+    "id": "botanical",
+    "label": "Botanical microcosm",
+    "genre": "realistic",
+    "geography": "a tiny section of a living plant",
+    "terrain": [
+      "fine leaf veins",
+      "a textured petal surface"
+    ],
+    "water": [
+      null
+    ],
+    "landmarks": [
+      "a water droplet on a leaf",
+      "a cluster of pollen grains"
+    ],
+    "foreground": [
+      "a softly blurred leaf edge"
+    ],
+    "background": [
+      "out-of-focus vegetation"
+    ],
+    "traces": [
+      "subtle traces of use"
+    ],
+    "tags": [
+      "botanical microcosm"
+    ],
+    "localLight": [
+      "soft backlighting through translucent plant tissue",
+      "diffuse daylight"
+    ]
+  },
+  {
+    "id": "deep-space",
+    "label": "Deep space",
+    "genre": "scifi",
+    "geography": "a remote region of deep space",
+    "terrain": [
+      "a diffuse interstellar dust cloud",
+      "a sparse stellar field"
+    ],
+    "water": [
+      null
+    ],
+    "landmarks": [
+      "a luminous nebula",
+      "a distant ringed planet"
+    ],
+    "foreground": [
+      "a faint dust cloud"
+    ],
+    "background": [
+      "distant stars"
+    ],
+    "traces": [
+      "subtle traces of use"
+    ],
+    "tags": [
+      "deep space"
+    ],
+    "localLight": [
+      "light emitted by distant stars",
+      "faint diffuse nebular emission"
+    ]
+  },
+  {
+    "id": "geometry",
+    "label": "Impossible geometry",
+    "genre": "surreal",
+    "geography": "an abstract field of interlocking geometric forms",
+    "terrain": [
+      "folded planar surfaces",
+      "curving continuous surfaces"
+    ],
+    "water": [
+      null
+    ],
+    "landmarks": [
+      "a suspended luminous sphere",
+      "a continuous twisted ribbon"
+    ],
+    "foreground": [
+      "a nearby translucent plane"
+    ],
+    "background": [
+      "receding geometric layers"
+    ],
+    "traces": [
+      "subtle traces of use"
+    ],
+    "tags": [
+      "impossible geometry"
+    ],
+    "localLight": [
+      "a single directional light source",
+      "soft diffuse illumination"
+    ]
   }
 ]

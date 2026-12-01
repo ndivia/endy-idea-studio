@@ -2,10 +2,12 @@ const cap=s=>s?s[0].toUpperCase()+s.slice(1):'';
 const join=xs=>xs.filter(Boolean).join(', ');
 const sentence=s=>s?cap(s.replace(/[.]+$/,''))+'.':'';
 const subjectText=s=>`${s.label} with ${s.appearance}, ${s.action}, ${s.position}`;
-function phrases(scene,detail){const {world:w,subjects:ss,composition:c,atmosphere:a,narrative:n}=scene; const rich=detail==='rich';const minimal=detail==='minimal';return {world:join([w.geography,w.terrain,w.water,w.landmark]),subjects:ss.map(s=>minimal?s.label:subjectText(s)),composition:join([c.framing,!minimal&&c.foreground?`${c.foreground} in the foreground`:null,!minimal&&c.background?`${c.background} in the background`:null]),atmosphere:join([a.time,a.light,a.weather,rich?a.palette:null]),narrative:rich?join([n.trace,n.interaction]):'',empty:ss.length===0?'no people, animals or vehicles':null};}
+function phrases(scene,detail){const {world:w,subjects:ss,composition:c,atmosphere:a,narrative:n}=scene; const rich=detail==='rich';const minimal=detail==='minimal';return {world:join([w.geography,w.terrain,w.water,w.landmark]),subjects:ss.map(s=>minimal?join([s.label,s.action]):subjectText(s)),composition:join([c.framing,!minimal&&c.foreground?`${c.foreground} in the foreground`:null,!minimal&&c.background?`${c.background} in the background`:null]),atmosphere:join([a.time,a.light,a.weather,rich?a.palette:null]),narrative:rich?join([n.trace,n.interaction]):'',empty:ss.length===0?'no people, animals or vehicles':null};}
 export function renderPrompt(scene,profile,detail='rich',negative=false){
   const p=phrases(scene,detail), w=scene.world,c=scene.composition,a=scene.atmosphere;let prompt;
-  const descriptive=()=>[sentence(`The scene depicts ${p.world}`),...p.subjects.map(x=>sentence(x)),p.empty?'An unpopulated scene, without visible people, animals or vehicles.':'',sentence(`Composition: ${p.composition}`),sentence(`Atmosphere: ${p.atmosphere}`),sentence(p.narrative)].filter(Boolean).join(' ');
+  const subjectFirst=['portrait','action','everyday','scene'].includes(scene.sceneType);
+  const worldSentence=sentence(`The scene depicts ${p.world}`), subjectSentences=p.subjects.map(x=>sentence(x));
+  const descriptive=()=>[...(subjectFirst?[...subjectSentences,worldSentence]:[worldSentence,...subjectSentences]),p.empty?'An unpopulated scene, without visible people, animals or vehicles.':'',sentence(`Composition: ${p.composition}`),sentence(`Atmosphere: ${p.atmosphere}`),sentence(p.narrative)].filter(Boolean).join(' ');
   const classic=()=>join([p.world,...p.subjects,p.composition,p.atmosphere,p.narrative,p.empty]);
   switch(profile.adapter){
     case 'natural':prompt=profile.style==='concise'?sentence(classic()):descriptive();break;
