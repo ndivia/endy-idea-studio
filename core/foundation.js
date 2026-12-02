@@ -1,5 +1,5 @@
 // ENDY Idea Studio — isolated foundation prototype. No DOM or network dependencies.
-export const VERSION = '0.2.0-alpha.2';
+export const VERSION = '0.2.0-alpha.3';
 export const SCHEMA_VERSION = 2; // local scene schema, NOT shared bridge protocol
 const copy = value => JSON.parse(JSON.stringify(value));
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -16,10 +16,10 @@ export function migrateLegacyScene(old, libraryVersion) {
     scene: {
       type: old.sceneType ?? (old.structure === 'landscape' ? 'landscape' : 'scene'), genre: old.world.genre, family: old.world.id,
       environment: copy(old.world), composition: copy(old.composition ?? {}), atmosphere: copy(old.atmosphere ?? {}),
-      relationships: [], narrative: copy(old.narrative ?? {})
+      relationships: copy(old.relationships ?? []), collective: copy(old.group ?? null), narrative: copy(old.narrative ?? {})
     },
     subjects: old.subjects.map((s, i) => ({
-      id: `subject_${String(i+1).padStart(2,'0')}`, archetypeId: s.id, type: s.type, role: s.label,
+      id: s.instanceId ?? `subject_${String(i+1).padStart(2,'0')}`, archetypeId: s.id, type: s.type, role: s.label,
       character: { referenceId: null, attributes: {} },
       outfit: { family: null, attributes: {}, fallback: s.appearance ?? null },
       action: s.action ?? null, position: s.position ?? null, pose: null, expression: null,

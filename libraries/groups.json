@@ -1,0 +1,146 @@
+[
+  {
+    "id": "crowd",
+    "label": "Crowd",
+    "type": "human",
+    "worlds": [
+      "urban",
+      "market",
+      "station",
+      "posthuman"
+    ],
+    "scenes": [
+      "scene",
+      "architecture",
+      "landscape"
+    ],
+    "description": "a crowd of people gathered in the background",
+    "tags": [
+      "crowd",
+      "people"
+    ]
+  },
+  {
+    "id": "group",
+    "label": "Group of people",
+    "type": "human",
+    "worlds": [
+      "urban",
+      "temperate",
+      "alpine",
+      "market",
+      "domestic",
+      "station",
+      "terraces",
+      "forest-ruins"
+    ],
+    "scenes": [
+      "scene",
+      "landscape",
+      "architecture"
+    ],
+    "description": "a small group of people gathered together in a separate area",
+    "tags": [
+      "group",
+      "people"
+    ]
+  },
+  {
+    "id": "army",
+    "label": "Army",
+    "type": "human",
+    "worlds": [
+      "temperate",
+      "terraces",
+      "canyon-city",
+      "desert"
+    ],
+    "scenes": [
+      "scene",
+      "landscape",
+      "architecture"
+    ],
+    "description": "an army arranged in distant disciplined ranks",
+    "tags": [
+      "army",
+      "soldiers"
+    ]
+  },
+  {
+    "id": "herd",
+    "label": "Herd",
+    "type": "animal",
+    "worlds": [
+      "temperate",
+      "alpine",
+      "giant-forest"
+    ],
+    "scenes": [
+      "scene",
+      "landscape"
+    ],
+    "description": "a herd of animals gathered in the middle distance",
+    "tags": [
+      "herd",
+      "animals"
+    ]
+  },
+  {
+    "id": "flock",
+    "label": "Flock",
+    "type": "animal",
+    "worlds": [
+      "temperate",
+      "alpine",
+      "fjord",
+      "rainforest",
+      "desert"
+    ],
+    "scenes": [
+      "scene",
+      "landscape"
+    ],
+    "description": "a flock of birds flying across the distant sky",
+    "tags": [
+      "birds",
+      "flock"
+    ]
+  },
+  {
+    "id": "fleet",
+    "label": "Fleet",
+    "type": "vehicle",
+    "worlds": [
+      "deep-space"
+    ],
+    "scenes": [
+      "cosmic"
+    ],
+    "description": "a fleet of spacecraft arranged in formation against distant stars",
+    "tags": [
+      "spaceship",
+      "fleet"
+    ]
+  },
+  {
+    "id": "swarm",
+    "label": "Drone swarm",
+    "type": "machine",
+    "worlds": [
+      "posthuman",
+      "orbital",
+      "alien",
+      "mars"
+    ],
+    "scenes": [
+      "scene",
+      "landscape",
+      "architecture"
+    ],
+    "description": "a swarm of small autonomous drones moving in formation in the distance",
+    "tags": [
+      "drone",
+      "swarm"
+    ]
+  }
+]

@@ -1,1 +1,1 @@
-{"name":"endy-idea-foundation","version":"0.2.0-alpha.2","private":true,"type":"module","scripts":{"test":"node --test tests/*.test.mjs"}}
+{"name":"endy-idea-foundation","version":"0.2.0-alpha.3","private":true,"type":"module","scripts":{"test":"node --test tests/*.test.mjs"}}

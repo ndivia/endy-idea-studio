@@ -376,5 +376,120 @@
     "tags": [
       "technician"
     ]
+  },
+  {
+    "id": "car",
+    "type": "vehicle",
+    "singular": "a passenger car",
+    "genres": [
+      "realistic"
+    ],
+    "worlds": [
+      "urban",
+      "temperate",
+      "desert"
+    ],
+    "outfits": [
+      "a compact body and clean windows",
+      "a weathered body and dark wheels"
+    ],
+    "actions": [
+      "parked beside a clear road"
+    ],
+    "tags": [
+      "car"
+    ]
+  },
+  {
+    "id": "motorcycle",
+    "type": "vehicle",
+    "singular": "a motorcycle",
+    "genres": [
+      "realistic"
+    ],
+    "worlds": [
+      "urban",
+      "temperate",
+      "desert"
+    ],
+    "outfits": [
+      "a sturdy touring frame"
+    ],
+    "actions": [
+      "parked at the roadside"
+    ],
+    "tags": [
+      "motorcycle"
+    ]
+  },
+  {
+    "id": "crate",
+    "type": "object",
+    "singular": "a wooden crate",
+    "genres": [
+      "realistic",
+      "grounded"
+    ],
+    "worlds": [
+      "urban",
+      "domestic",
+      "market",
+      "temperate"
+    ],
+    "outfits": [
+      "weathered wooden slats"
+    ],
+    "actions": [
+      "resting on a stable surface"
+    ],
+    "tags": [
+      "crate"
+    ]
+  },
+  {
+    "id": "vessel",
+    "type": "object",
+    "singular": "a ceramic vessel",
+    "genres": [
+      "realistic",
+      "grounded"
+    ],
+    "worlds": [
+      "domestic",
+      "market",
+      "forest-ruins"
+    ],
+    "outfits": [
+      "a matte ceramic surface"
+    ],
+    "actions": [
+      "resting on a stable surface"
+    ],
+    "tags": [
+      "vase"
+    ]
+  },
+  {
+    "id": "instrument",
+    "type": "object",
+    "singular": "a portable instrument case",
+    "genres": [
+      "scifi"
+    ],
+    "worlds": [
+      "station",
+      "orbital",
+      "mars",
+      "alien"
+    ],
+    "outfits": [
+      "a reinforced protective shell"
+    ],
+    "actions": [
+      "resting on a stable surface"
+    ],
+    "tags": [
+      "equipment"
+    ]
   }
 ]

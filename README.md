@@ -1,7 +1,7 @@
 # ENDY Idea Studio — Development Edition
 
-## 0.2.0-alpha.2 — Scene & World Engine
+## 0.2.0-alpha.3 — first population and compatibility pass
 
-Ten scene grammars, 28 world families and 15 subject archetypes. Fixed families persist; incompatible selections and locks produce an explicit conflict. Core Foundation JSON export preserves scene type. The original engine is retained for compatibility reference. Perchance integration is disabled. Advanced granular controls, persistence, expanded world and subject grammars, and final responsive UI remain pending. Population limits and taxonomy are provisional.
+Random, None, Manual mix (0–4 individuals), one optional collective, six individual types. Initial type-aware actions and optional human/parked road vehicle coordination. Modular export includes instance IDs, relationship references and collective. No general semantic validation claim. No Perchance integration. Granular editor, persistence, full prompt economy, final mobile UI and expanded relationship libraries remain pending.
 
 Run `npm test` with Node.js. Stable baseline: a1f9720b05a1e7b7fa8ca064a72cbfe1a8492774.
