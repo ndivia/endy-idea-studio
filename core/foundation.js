@@ -1,5 +1,5 @@
 // ENDY Idea Studio — isolated foundation prototype. No DOM or network dependencies.
-export const VERSION = '0.2.0-alpha.3';
+export const VERSION = '0.2.0-alpha.4';
 export const SCHEMA_VERSION = 2; // local scene schema, NOT shared bridge protocol
 const copy = value => JSON.parse(JSON.stringify(value));
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -25,7 +25,7 @@ export function migrateLegacyScene(old, libraryVersion) {
       action: s.action ?? null, position: s.position ?? null, pose: null, expression: null,
       tags: copy(s.tags ?? [])
     })),
-    nextSubjectNumber: old.subjects.length + 1, controls: {}, notes: copy(old.notes ?? [])
+    nextSubjectNumber: old.subjects.length + 1, controls: Object.fromEntries(Object.entries(old.granular??{}).map(([path,c])=>['scene.'+path.replace(/^world\./,'environment.'),{mode:c.mode,locked:c.locked}])), notes: copy(old.notes ?? [])
   };
   validateScene(scene);
   return scene;

@@ -1,7 +1,7 @@
 # ENDY Idea Studio — Development Edition
 
-## 0.2.0-alpha.3 — first population and compatibility pass
+## 0.2.0-alpha.4 — Granular Customization (first pass)
 
-Random, None, Manual mix (0–4 individuals), one optional collective, six individual types. Initial type-aware actions and optional human/parked road vehicle coordination. Modular export includes instance IDs, relationship references and collective. No general semantic validation claim. No Perchance integration. Granular editor, persistence, full prompt economy, final mobile UI and expanded relationship libraries remain pending.
+Optional per-module Customize, transactional Apply/Cancel, library Select, free Custom, Off where appropriate, local Reroll, per-detail Lock. First supported fields: terrain, water, landmark, foreground, background, environmental palette, narrative trace. Contextual customized fields retain world and scene type for subsequent generation; explicit conflicts are rejected. Replay intentionally resets all customizations. Set detail updates the draft, Apply commits it. No browser persistence yet. Coordinated subject actions, weather/time/light and framing remain read-only pending dependency-aware editing. Custom prose is user-controlled and not semantically validated. Standalone DEV only; no Perchance integration.
 
 Run `npm test` with Node.js. Stable baseline: a1f9720b05a1e7b7fa8ca064a72cbfe1a8492774.

@@ -2,7 +2,7 @@ import {fieldRandom} from './foundation.js';
 import {choose,weighted} from './randomizer.js';
 import {compatible} from './engine.js';
 import {TYPES,requestedTypes,fitsSlots,groupOptions,actionFor,coordinate} from './population.js';
-export const VERSION='0.2.0-alpha.3';
+export const VERSION='0.2.0-alpha.4';
 const clone=x=>JSON.parse(JSON.stringify(x));
 const pick=(seed,key,items)=>choose(fieldRandom(seed,key),items);
 const conflict=()=>{throw new Error('No compatible scene for these settings or locks. Change the selection or unlock the conflicting module.');};
