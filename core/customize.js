@@ -1,5 +1,6 @@
 import {fieldRandom} from './foundation.js';
-export const VERSION='0.2.0-alpha.4';
+import {withDirection} from './direction.js';
+export const VERSION='0.2.0-alpha.5';
 const copy=x=>JSON.parse(JSON.stringify(x));
 const definitions={
  'world.terrain':{label:'Terrain / surfaces',list:'terrain',off:true},
@@ -51,7 +52,7 @@ export function editField(data,scene,path,change,seed){
  if(mode==='random'&&!locked)delete next.granular[path];
  else next.granular[path]={mode,locked,value,scope:field.scope};
  if(change.reroll)next.detailRevision=(next.detailRevision??0)+1;
- return next;
+ return withDirection(next);
 }
 export function constrainSettings(settings,previous){
  if(!previous)return {...settings};
@@ -68,7 +69,7 @@ export function carryDetails(data,candidate,previous){
   if(!field||field.scope!==c.scope||c.mode==='select'&&!field.values.includes(c.value)||c.mode==='off'&&!field.off)throw Error('A customized detail conflicts with this scene: '+path);
   write(next,path,c.value);next.granular[path]=copy(c);
  }
- return next;
+ return withDirection(next);
 }
 export function controlSummary(scene){
  return Object.entries(scene.granular??{}).filter(([,c])=>isActive(c)).length;

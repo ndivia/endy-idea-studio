@@ -2,7 +2,8 @@ import {fieldRandom} from './foundation.js';
 import {choose,weighted} from './randomizer.js';
 import {compatible} from './engine.js';
 import {TYPES,requestedTypes,fitsSlots,groupOptions,actionFor,coordinate} from './population.js';
-export const VERSION='0.2.0-alpha.4';
+import {withDirection} from './direction.js';
+export const VERSION='0.2.0-alpha.5';
 const clone=x=>JSON.parse(JSON.stringify(x));
 const pick=(seed,key,items)=>choose(fieldRandom(seed,key),items);
 const conflict=()=>{throw new Error('No compatible scene for these settings or locks. Change the selection or unlock the conflicting module.');};
@@ -16,7 +17,7 @@ export function generateScene(data,settings={},previous=null,locks=[]){
  const slots=requestedTypes(s);
  const lock=new Set(previous?locks:[]),detail=Math.max(0,Math.min(100,s.complexity));
  const oldType=previous?.sceneType??(previous?.structure==='landscape'?'landscape':'scene');
- const preservePopulation=lock.has('subjects')||lock.has('narrative');
+ const preservePopulation=lock.has('subjects')||lock.has('narrative')||lock.has('composition');
  const sameType=lock.has('composition')||preservePopulation;
  const sameWorld=lock.has('world')||lock.has('composition')||lock.has('narrative')||lock.has('atmosphere')||preservePopulation;
  const choices=[];
@@ -64,6 +65,6 @@ export function generateScene(data,settings={},previous=null,locks=[]){
  }
  const framing=field('framing',t.frames),composition=lock.has('composition')?clone(previous.composition):{framing:framing.text,tags:framing.tags,foreground:context?null:optional('foreground',w.foreground,45),background:context?null:optional('background',w.background,35),aspectRatio:framing.aspectRatio};
  const narrative=lock.has('narrative')?clone(previous.narrative):{trace:context||object?null:optional('trace',w.traces,75),interaction:count>1&&t.id==='scene'?'The subjects share the same visual focal point.':null};
- return {schemaVersion:1,engineVersion:VERSION,seed:s.seed,settings:s,sceneType:t.id,structure:count||group?'scene':'landscape',world,subjects,group:group?clone(group):null,relationships,composition,atmosphere,narrative,notes:[]};
+ return withDirection({schemaVersion:1,engineVersion:VERSION,seed:s.seed,settings:s,sceneType:t.id,structure:count||group?'scene':'landscape',world,subjects,group:group?clone(group):null,relationships,composition,atmosphere,narrative,notes:[]});
 }
 export function fingerprint(s){return JSON.stringify([s.sceneType,s.world,s.subjects,s.group,s.relationships,s.composition,s.atmosphere,s.narrative]);}
