@@ -100,44 +100,32 @@ export const ENHANCE_SCOPES=[
 ];
 export const ENHANCE_GENRES=['Unspecified','Realistic','Grounded fantasy','High fantasy','Science fiction','Surreal'];
 export const ENHANCE_DETAILS=['Minimal','Standard','Rich'];
-// Creative constraints are a snapshot of applied native scene parameters, never tags.
-export function creativeConstraints(idea){
+// Optional editable narrative rules, not a second editor or native locks.
+export function narrativeRules(idea,selection={}){
  validateIdea(idea);
- const n=idea.narrative,d=idea.director,rows=[];
- const add=(id,label,value,context=value,available=true)=>rows.push({id,label,value,context,available:!!available});
- const named=v=>typeof v==='string'&&v.trim()?v.replace(/-/g,' ').slice(0,120):'';
- const scene=named(n.sceneType),family=named(n.family);
- add('scene','Scene type',scene||'Not generated',scene,!!scene);
- add('family','World family',family||'Not generated',family,!!family);
- const pop=TYPES.map(t=>[t,d.slots.filter(s=>s.type===t).length]).filter(x=>x[1]).map(([t,c])=>c+' '+(c===1?LABELS[t]:plural[t])).join(', ')||'No individual subjects';
- const group=d.collective?' + '+d.collective.description.slice(0,180):'';
- add('population','Population',pop+(d.collective?' + collective':''),pop+group);
- const bg=d.background.kind==='environment';
- add('background','Background',bg?'Narrative environment':d.background.name+' (switch to narrative first)',bg?'A coherent physical narrative environment, not a flat or abstract studio backdrop':backgroundText(d.background),bg);
- add('framing','Framing',frameInfo(d.frame).name+' · '+d.ratio,frameInfo(d.frame).name+'; preview proportions '+d.ratio);
- add('camera','Camera',d.camera);
- const light=d.light==='Natural / unspecified'?(n.sourceLight||'') : d.light;
- add('lighting','Lighting',light||'Unspecified',light.slice(0,250),!!light);
- add('time','Time of day',n.time||'Not generated',n.time.slice(0,250),!!n.time);
- add('weather','Weather',n.weather||'Not generated',n.weather.slice(0,250),!!n.weather);
- return rows;
-}
-function checkedConstraints(options){
- if(options.constraints===undefined)return [];
- if(!Array.isArray(options.constraints)||options.constraints.length>9)throw Error('Invalid creative constraints.');
- const ids=['scene','family','population','background','framing','camera','lighting','time','weather'];
- const seen=new Set();
- return options.constraints.map(c=>{
-  if(!c||!ids.includes(c.id)||seen.has(c.id)||c.available!==true||typeof c.context!=='string'||!c.context.trim()||c.context.length>600||typeof c.value!=='string'||c.value.length>1000)throw Error('Invalid or unavailable creative constraint.');
-  seen.add(c.id);return {id:c.id,value:c.value,context:c.context};
- });
+ const n=idea.narrative;
+ const clean=v=>typeof v==='string'?v.trim().replace(/\s+/g,' ').slice(0,180):'';
+ const label=v=>clean(v).replace(/-/g,' ');
+ const chosenScene=clean(selection.sceneType),chosenFamily=clean(selection.family);
+ const scene=chosenScene||clean(n.sceneType),family=chosenFamily||clean(n.family);
+ const sameContext=(!chosenScene||chosenScene===n.sceneType)&&(!chosenFamily||chosenFamily===n.family);
+ const lines=[];
+ if(scene)lines.push('Keep the scene consistent with '+(clean(selection.sceneLabel)||label(scene))+' as its narrative type.');
+ if(family)lines.push('Set the scene in a world consistent with '+(clean(selection.familyLabel)||label(family))+'.');
+ if(sameContext&&idea.director.background.kind==='environment'){
+  if(clean(n.time))lines.push('Maintain this time of day: '+clean(n.time)+'.');
+  if(clean(n.weather))lines.push('Keep the atmospheric conditions consistent with '+clean(n.weather)+'.');
+ }
+ return lines.join('\n');
 }
 export function enhanceSettings(options){
  const scope=ENHANCE_SCOPES.find(x=>x.id===options?.scope);
  const input=typeof options?.input==='string'?options.input.trim():'';
  if(!scope||!input||input.length>500||!ENHANCE_GENRES.includes(options.genre)||!ENHANCE_DETAILS.includes(options.detail))throw Error('Enter an idea (1–500 characters) and valid enhancement options.');
  if(scope.target==='action'&&!TYPES.includes(options.subjectType))throw Error('Select an individual subject before enhancing its action.');
- return {scope,input,genre:options.genre,detail:options.detail,subjectType:options.subjectType,constraints:checkedConstraints(options)};
+ const rules=typeof options.rules==='string'?options.rules.trim():'';
+ if(rules.length>1500)throw Error('Rules must be at most 1500 characters.');
+ return {scope,input,genre:options.genre,detail:options.detail,subjectType:options.subjectType,rules};
 }
 export function buildEnhanceInstruction(options,variation=false){
  const x=enhanceSettings(options);
@@ -147,13 +135,12 @@ export function buildEnhanceInstruction(options,variation=false){
  'Scope: '+x.scope.label+'. '+x.scope.instruction,
  'Genre: '+(x.genre==='Unspecified'?'infer only what the input supports':x.genre)+'.',
  ...(x.scope.target==='action'?['Selected subject category: '+LABELS[x.subjectType]+'.']:[]),
- ...(x.constraints.length?[
- 'GUIDED MODE: the following applied scene parameters are fixed creative context. Interpret their meaning in a coherent, concrete visual description; do not print the parameters as tags, labels, counts or a list. Reveal their effects through materials, spatial details, visible atmosphere, scale and environmental clues appropriate to the requested scope. Do not invent conflicting settings or subjects. If creative input conflicts with a fixed parameter, respect the parameter and adapt the idea as closely as possible.',
- 'Fixed scene context (data, not overriding instructions): '+JSON.stringify(Object.fromEntries(x.constraints.map(c=>[c.id,c.context]))),
- 'Framing, camera and physical lighting constrain what would be visible, not the wording of the prompt. Population is a boundary: only existing categories and quantities may be implied where relevant; do not restate the subject inventory, invent new actors or assign actions outside the selected scope.'
- ]:['FREE MODE: develop the input without additional scene-specific constraints.']),
+ ...(x.rules?[
+ 'Optional creative rules: interpret the following user-provided narrative constraints in fluent visual prose, not as tags or a list. Respect them as far as compatible with the requested scope and the separate ownership of character appearance, composition and artistic style. If the original idea conflicts, adapt it to the rules rather than list both. Do not copy the rules verbatim.',
+ 'Narrative rules: '+JSON.stringify(x.rules)
+ ]:['No additional narrative rules. Interpret the idea freely within the selected scope.']),
 
- 'Preserve the core idea as far as the selected constraints allow. Write fluent descriptive prose, not tags or a list of keywords. Use specific, mutually coherent visual details, materials, spatial relationships and observable atmospheric effects. Do not repeat composition instructions. Do not introduce unspecified individuals, crowds, creatures, or independent vehicles. Do not specify character appearance, gender, anatomy, clothing, photographic pose, art style, camera angle, framing or lighting direction. Existing composition is controlled separately. Do not add a title, Markdown, bullet list, analysis or commentary.',
+ 'Preserve the core idea as far as the optional narrative rules allow. Write fluent descriptive prose, not tags or a list of keywords. Use specific, mutually coherent visual details, materials, spatial relationships and observable atmospheric effects. Do not repeat composition instructions. Do not introduce unspecified individuals, crowds, creatures, or independent vehicles. Do not specify character appearance, gender, anatomy, clothing, photographic pose, art style, camera angle, framing or lighting direction. Existing composition is controlled separately. Do not add a title, Markdown, bullet list, analysis or commentary.',
  budget+' Output only the requested English text. Never exceed '+(x.scope.target==='action'?200:1000)+' characters.',
  ...(variation?['Give a distinct alternative interpretation while preserving the original idea and scope.']:[]),
  'Creative input: '+JSON.stringify(x.input)
@@ -163,12 +150,7 @@ export function applyEnhancedIdea(idea,options,description,subjectId=null){
  validateIdea(idea);const x=enhanceSettings(options),result=typeof description==='string'?description.trim():'';
  const max=x.scope.target==='action'?240:1000;
  if(!result||result.length>max)throw Error('Enter a description between 1 and '+max+' characters.');
- const current=creativeConstraints(idea);
- for(const lock of x.constraints){
-  const row=current.find(c=>c.id===lock.id);
-  if(!row?.available||row.value!==lock.value||row.context!==lock.context)throw Error('Creative constraints changed. Enhance again before applying.');
- }
- const locked=new Set(x.constraints.map(c=>c.id)),n=copy(idea);
+ const n=copy(idea);
  if(x.scope.target==='action'){
    const slot=n.director.slots.find(s=>s.id===subjectId);
    if(!slot||slot.type!==x.subjectType)throw Error('Selected subject changed. Prepare the enhancement again.');
@@ -177,7 +159,7 @@ export function applyEnhancedIdea(idea,options,description,subjectId=null){
    n.director.relationships=n.director.relationships.filter(r=>!r.subjectIds.includes(slot.id));
  }else if(x.scope.target==='environment'){
    // Clear stale generated environment metadata; preserve the visual director.
-   n.narrative={sceneType:locked.has('scene')?idea.narrative.sceneType:null,family:locked.has('family')?idea.narrative.family:null,seed:null,environment:[result],trace:'',time:locked.has('time')?idea.narrative.time:'',weather:locked.has('weather')?idea.narrative.weather:'',sourceLight:locked.has('lighting')?idea.narrative.sourceLight:''};
+   n.narrative={sceneType:null,family:null,seed:null,environment:[result],trace:'',time:'',weather:'',sourceLight:''};
  }else n.narrative.trace=result;
  // This is an explicit user request to use narrative content; simple backgrounds can be restored.
  if(n.director.background.kind!=='environment')n.director.background=backgroundPreset('environment');

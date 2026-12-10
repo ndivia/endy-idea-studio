@@ -2,7 +2,7 @@ import {loadData} from './core/loader.js';
 import {createEnhanceProvider} from './core/enhance-provider.js?v=diag3';
 import {generateScene,familyOptions} from './core/scene-engine.js';
 import {randomSeed} from './core/randomizer.js';
-import {VERSION,TYPES,LABELS,RATIOS,FRAMES,CAMERAS,LIGHTS,COLORS,BACKGROUNDS,createIdea,addSlot,removeSlot,updateSlot,setFrame,setRatio,defaultSlotY,setBackground,fromGenerated,compileIdea,serializeIdea,parseIdea,ENHANCE_SCOPES,ENHANCE_GENRES,ENHANCE_DETAILS,buildEnhanceInstruction,applyEnhancedIdea,creativeConstraints} from './core/visual-studio.js?v=guided1';
+import {VERSION,TYPES,LABELS,RATIOS,FRAMES,CAMERAS,LIGHTS,COLORS,BACKGROUNDS,createIdea,addSlot,removeSlot,updateSlot,setFrame,setRatio,defaultSlotY,setBackground,fromGenerated,compileIdea,serializeIdea,parseIdea,ENHANCE_SCOPES,ENHANCE_GENRES,ENHANCE_DETAILS,buildEnhanceInstruction,applyEnhancedIdea,narrativeRules} from './core/visual-studio.js?v=rules1';
 const $=id=>document.getElementById(id);
 let data,idea=createIdea(),active=idea.director.slots[0].id,drag=null,emptyTap=null,picker=null;
 let enhanceRefresh=()=>{};
@@ -127,50 +127,26 @@ function initEnhance(){
  for(const d of ENHANCE_DETAILS)detail.append(new Option(d,d));
  detail.value='Standard';
  let prepared=null,previous=null,busy=false,epoch=0;
- const mode=$('enhanceMode'),constraintsPanel=$('enhanceConstraints'),constraintRows=$('constraintRows'),locks=new Set();let rowSignature='';
+ const rules=$('enhanceRules');
  let provider;try{provider=createEnhanceProvider({onStatus:s=>status.textContent=s});}catch{provider={available:false,cancel:()=>{},generate:()=>Promise.reject(Error('Invalid provider configuration.'))};}
  $('enhanceProviderNote').textContent=provider.available?'Perchance opens a small service window and returns the description here. Review it before Apply.':'Manual generation remains available.';
  $('enhancePrepare').textContent=provider.available?'✦ Enhance':'✦ Prepare enhancement';
- const rows=()=>creativeConstraints(idea);
- const opts=()=>({scope:scope.value,input:input.value,genre:genre.value,detail:detail.value,subjectType:scope.value==='action'?idea.director.slots.find(s=>s.id===active)?.type:undefined,constraints:mode.value==='guided'?rows().filter(r=>r.available&&locks.has(r.id)):[]});
- function renderConstraints(){
-  const guided=mode.value==='guided',list=rows();
-  constraintsPanel.hidden=!guided;
-  const count=list.filter(r=>r.available&&locks.has(r.id)).length;
-  $('constraintCount').textContent=count+' active';
-  $('constraintHint').textContent=count?'Selected values are used as context, not as output tags.':'Choose one or more constraints, or switch to Free.';
-  const sig=JSON.stringify(list);
-  if(sig!==rowSignature){
-   rowSignature=sig;
-   constraintRows.replaceChildren(...list.map(r=>{
-    const label=document.createElement('label');label.className='constraint-row';
-    const box=document.createElement('input');box.type='checkbox';box.dataset.constraint=r.id;
-    const name=document.createElement('span');name.className='constraint-name';name.textContent=r.label;
-    const val=document.createElement('span');val.className='constraint-value';val.textContent=r.value;
-    box.onchange=()=>{if(box.checked)locks.add(r.id);else locks.delete(r.id);invalidate();};
-    label.append(box,name,val);return label;
-   }));
-  }
-  for(const box of constraintRows.querySelectorAll('input')){
-   const r=list.find(x=>x.id===box.dataset.constraint);
-   box.disabled=!r.available;box.checked=r.available&&locks.has(r.id);
-  }
-  $('constraintAll').disabled=list.every(r=>!r.available||locks.has(r.id));
-  $('constraintClear').disabled=locks.size===0;
+ const opts=()=>({scope:scope.value,input:input.value,genre:genre.value,detail:detail.value,subjectType:scope.value==='action'?idea.director.slots.find(s=>s.id===active)?.type:undefined,rules:rules.value});
+ function getSceneRules(){
+  const sceneType=$('mode').value==='auto'?'':$('mode').value,family=$('family').value==='auto'?'':$('family').value;
+  return narrativeRules(idea,{sceneType,family,sceneLabel:sceneType?data?.scenes.find(s=>s.id===sceneType)?.label:'',familyLabel:family?data?.worlds.find(w=>w.id===family)?.label:''});
  }
-
  const signature=(x,id)=>JSON.stringify([x,id]);
  function refresh(){
-   renderConstraints();
    const selected=ENHANCE_SCOPES.find(s=>s.id===scope.value),isAction=selected?.target==='action';
-   const current=opts(),targetId=isAction?active:null,needsLocks=mode.value==='guided'&&!current.constraints.length;
+   const current=opts(),targetId=isAction?active:null;
    if(busy&&prepared&&prepared.signature!==signature(current,targetId)){epoch++;provider.cancel('Selection changed.');busy=false;status.textContent='Selection changed. Generate again.';}
    const max=isAction?240:1000;result.maxLength=max;
    $('enhanceLength').textContent=result.value.length+' / '+max;
-   $('enhancePrepare').disabled=busy||needsLocks||!input.value.trim()||(isAction&&!current.subjectType);
+   $('enhancePrepare').disabled=busy||!input.value.trim()||(isAction&&!current.subjectType);
    $('enhanceRegenerate').disabled=$('enhancePrepare').disabled;
    $('enhanceCancel').hidden=!busy;
-   $('enhanceApply').disabled=busy||needsLocks||!result.value.trim()||result.value.trim().length>max||!input.value.trim()||(isAction&&!current.subjectType)||!!(prepared&&prepared.signature!==signature(current,targetId));
+   $('enhanceApply').disabled=busy||!result.value.trim()||result.value.trim().length>max||!input.value.trim()||(isAction&&!current.subjectType)||!!(prepared&&prepared.signature!==signature(current,targetId));
    $('enhanceUndo').hidden=!previous;
    $('enhanceTarget').textContent=isAction?(active?'Selected subject: '+active:'Select a subject in the canvas first.'):'Only the selected creative scope is replaced.';
  }
@@ -184,7 +160,6 @@ function initEnhance(){
  async function prepare(variation){
    try{
      const x=opts(),id=scope.value==='action'?active:null;
-     if(mode.value==='guided'&&!x.constraints.length)throw Error('Choose a constraint or switch to Free.');
      instruction.value=buildEnhanceInstruction(x,variation);
      prepared={signature:signature(x,id),id};
      $('enhanceTransfer').hidden=false;
@@ -203,9 +178,15 @@ function initEnhance(){
      refresh();
    }catch(e){status.textContent=e.message;refresh();}
  }
- for(const el of [scope,genre,detail,mode])el.addEventListener('change',()=>{if(el===mode&&mode.value==='guided')constraintsPanel.open=true;invalidate();});
- $('constraintAll').onclick=()=>{for(const r of rows())if(r.available)locks.add(r.id);invalidate();};
- $('constraintClear').onclick=()=>{locks.clear();invalidate();};
+ for(const el of [scope,genre,detail])el.addEventListener('change',invalidate);
+ rules.addEventListener('input',invalidate);
+ $('importRules').onclick=()=>{
+  const text=getSceneRules();
+  if(!text){status.textContent='No narrative context selected yet. Choose a scene type or world family, or generate an idea first.';return;}
+  if(rules.value.trim()&&rules.value.trim()!==text&&!window.confirm('Replace the current rules with scene context?'))return;
+  rules.value=text;invalidate();status.textContent='Scene context copied into Rules. Edit or clear it freely.';
+ };
+ $('clearRules').onclick=()=>{rules.value='';invalidate();status.textContent='Rules cleared. Free interpretation.';};
  input.addEventListener('input',invalidate);
  result.addEventListener('input',refresh);
  $('enhancePrepare').onclick=()=>prepare(false);
@@ -215,7 +196,6 @@ function initEnhance(){
  $('enhanceApply').onclick=()=>{try{
    const x=opts(),id=scope.value==='action'?active:null;
    if(prepared&&prepared.signature!==signature(x,id))throw Error('The selected subject or options changed. Prepare again.');
-   if(mode.value==='guided'&&!x.constraints.length)throw Error('Choose a constraint or switch to Free.');
    const next=applyEnhancedIdea(idea,x,result.value,id);
    previous={before:JSON.parse(JSON.stringify(idea)),afterSnapshot:JSON.stringify(next)};idea=next;render();status.textContent='Applied to current Idea. Check the prompt and canvas.';refresh();
  }catch(e){status.textContent=e.message;refresh();}};
