@@ -2,10 +2,10 @@ import {loadData} from './core/loader.js';
 import {createEnhanceProvider} from './core/enhance-provider.js?v=diag3';
 import {generateScene,familyOptions} from './core/scene-engine.js';
 import {randomSeed} from './core/randomizer.js';
-import {VERSION,TYPES,LABELS,RATIOS,FRAMES,CAMERAS,LIGHTS,COLORS,BACKGROUNDS,createIdea,addSlot,removeSlot,updateSlot,setFrame,setRatio,defaultSlotY,setBackground,fromGenerated,compileIdea,serializeIdea,parseIdea,ENHANCE_SCOPES,ENHANCE_GENRES,ENHANCE_DETAILS,buildEnhanceInstruction,applyEnhancedIdea,narrativeRules} from './core/visual-studio.js?v=rules2';
+import {VERSION,TYPES,LABELS,RATIOS,FRAMES,CAMERAS,LIGHTS,COLORS,BACKGROUNDS,createIdea,addSlot,removeSlot,updateSlot,setFrame,setRatio,defaultSlotY,setBackground,fromGenerated,compileIdea,serializeIdea,parseIdea,ENHANCE_SCOPES,ENHANCE_GENRES,ENHANCE_DETAILS,buildEnhanceInstruction,applyEnhancedIdea,buildEnrichInstruction} from './core/visual-studio.js?v=enrich1';
 const $=id=>document.getElementById(id);
 let data,idea=createIdea(),active=idea.director.slots[0].id,drag=null,emptyTap=null,picker=null;
-let enhanceRefresh=()=>{};
+let enhanceRefresh=()=>{},enrichRefresh=()=>{};
 const svg=$('canvas'),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const notify=s=>{$('warning').textContent=s||'';};
 function action(fn){try{fn();notify('');}catch(e){notify(e.message);}}
@@ -74,7 +74,7 @@ function renderCanvas(){const d=idea.director,[W,H]=dim();svg.setAttribute('view
  m+='<g pointer-events="none">'+lightMarkup(d.light,W,H)+'</g>';svg.innerHTML=m;
 }
 function renderSlots(){const d=idea.director;$('slots').replaceChildren(...d.slots.map(s=>{const b=button(s.id+' · '+LABELS[s.type],()=>{active=s.id;render();});b.setAttribute('aria-pressed',String(active===s.id));return b;}));const s=d.slots.find(s=>s.id===active);$('slotEditor').hidden=!s;$('add').disabled=d.slots.length>=5;$('slotCount').textContent=d.slots.length+' / 5 subjects';$('slotSummary').textContent=s?s.id+' · Subject details':'Subject details';$('remove').disabled=!s;$('clearGroup').hidden=!d.collective;if(s){$('slotType').value=s.type;$('depth').value=s.depth;$('size').value=s.size;$('sizeValue').value=Math.round(s.size)+'%';$('action').value=s.action;}else active=null;}
-function renderPrompt(){try{$('prompt').value=compileIdea(idea);}catch(e){notify(e.message);}}
+function renderPrompt(){try{$('prompt').value=compileIdea(idea);}catch(e){notify(e.message);}enrichRefresh();}
 function render(){const d=idea.director,n=idea.narrative;renderCanvas();renderSlots();for(const [id,v] of [['ratios',d.ratio],['frames',d.frame],['backgrounds',d.background.id],['cameras',d.camera],['lights',d.light],['swatches1',d.background.a],['swatches2',d.background.b]])selection(id,v);$('ratioValue').textContent=d.ratio;$('canvasRatio').textContent=d.ratio;$('frameValue').textContent=FRAMES.find(f=>f.id===d.frame)?.name??d.frame;$('backgroundValue').textContent=BACKGROUNDS.find(b=>b.id===d.background.id)?.name??d.background.name;$('cameraValue').textContent=d.camera;$('lightValue').textContent=d.light;$('colorControls').hidden=d.background.kind==='environment';$('secondaryColors').hidden=d.background.kind==='solid';$('color1').value=d.background.a;$('color2').value=d.background.b;$('narrativeSummary').textContent=n.environment.length?n.environment.join(' · ')+(n.trace?' · '+n.trace:''):'No narrative generated. Start with a simple background or generate an idea.';renderWorldReference();$('canvasHint').textContent=d.background.kind==='environment'?'Tap background to edit · drag a subject to move it. Environment preview is schematic.':'Tap background to edit · drag a subject to move it. Simple backgrounds exclude narrative environment and contextual actions.';renderPrompt();enhanceRefresh();}
 function patch(p){if(active)action(()=>{idea=updateSlot(idea,active,p);render();});}
 function move(x,y){patch({x,y});}
@@ -118,6 +118,71 @@ $('load').onclick=()=>$('file').click();$('file').onchange=async()=>{try{const f
 buildPresets();for(const section of document.querySelectorAll('.preset-section'))section.addEventListener('toggle',()=>{if(section.open)for(const other of document.querySelectorAll('.preset-section'))if(other!==section)other.open=false;});render();
 try{data=await loadData();for(const t of data.scenes)$('mode').append(new Option(t.label,t.id));for(const g of data.groups)$('group').append(new Option(g.label,g.id));syncFamilies();$('generate').disabled=false;$('status').textContent='Ready · '+VERSION;}catch(e){$('status').textContent='Visual Director ready';notify('Narrative libraries unavailable: '+e.message);}
 
+/* One native text service, two independent user-facing operations. */
+let aiOwner=null,aiStatus=()=>{};
+let sharedProvider;
+try{sharedProvider=createEnhanceProvider({onStatus:s=>aiStatus(s)});}
+catch{sharedProvider={available:false,cancel:()=>{},generate:()=>Promise.reject(Error('Invalid provider configuration.'))};}
+function textService(owner,onStatus){
+ return {
+  available:sharedProvider.available,
+  generate(instruction,max){
+   if(aiOwner)return Promise.reject(Error('Another AI request is running. Finish or cancel it first.'));
+   aiOwner=owner;aiStatus=onStatus;
+   enhanceRefresh();enrichRefresh();
+   let request;
+   try{request=sharedProvider.generate(instruction,max);}catch(e){request=Promise.reject(e);}
+   return Promise.resolve(request).finally(()=>{
+    if(aiOwner===owner){aiOwner=null;aiStatus=()=>{};enhanceRefresh();enrichRefresh();}
+   });
+  },
+  cancel(){if(aiOwner===owner)sharedProvider.cancel();}
+ };
+}
+
+function initEnrich(){
+ const panel=$('enrichPanel'),status=$('enrichStatus'),result=$('enrichedPrompt');
+ let busy=false,source=null,epoch=0;
+ const provider=textService('enrich',s=>status.textContent=s);
+ const current=()=>compileIdea(idea);
+ function refresh(){
+  let original='';try{original=current();}catch{}
+  const stale=source!==null&&source!==original;
+  if(stale&&busy){epoch++;busy=false;provider.cancel();}
+  if(stale&&!panel.hidden)status.textContent='Original scene changed. Enrich again to refresh this result.';
+  $('enrich').disabled=busy||aiOwner==='custom'||!original.trim();
+  $('enrichCancel').hidden=!busy;
+  $('copyEnriched').disabled=busy||stale||!result.value.trim();
+  $('enrichOutput').hidden=!result.value.trim();
+ }
+ enrichRefresh=refresh;
+ $('enrich').onclick=async()=>{
+  panel.hidden=false;
+  try{
+   const nextSource=current(),instruction=buildEnrichInstruction(idea);
+   if(!provider.available)throw Error('AI service unavailable. The original prompt is still available.');
+   if(aiOwner)throw Error('Another AI request is running.');
+   if(source!==nextSource)result.value='';
+   source=nextSource;const attempt=++epoch;busy=true;refresh();
+   try{
+    const response=await provider.generate(instruction,1000);
+    if(attempt!==epoch||current()!==source)return;
+    result.value=response;status.textContent='Enriched result ready. Review before copying.';
+   }catch(e){if(attempt===epoch)status.textContent=e.message;}
+   finally{if(attempt===epoch){busy=false;refresh();}}
+  }catch(e){status.textContent=e.message;refresh();}
+ };
+ $('enrichCancel').onclick=()=>{epoch++;provider.cancel();busy=false;status.textContent='Enrichment cancelled. Original retained.';refresh();};
+ $('enrichDismiss').onclick=()=>{if(busy){epoch++;provider.cancel();busy=false;}panel.hidden=true;source=null;result.value='';status.textContent='';refresh();};
+ result.addEventListener('input',refresh);
+ $('copyEnriched').onclick=async()=>{
+  if(busy||source!==current()||!result.value.trim())return;
+  try{await navigator.clipboard.writeText(result.value);status.textContent='Enriched prompt copied.';}
+  catch{result.focus();result.select();status.textContent='Clipboard unavailable: enriched text selected.';}
+ };
+ refresh();
+}
+
 /* Enhancement — independent text service; no shared Bridge. */
 function initEnhance(){
  const panel=$('enhancePanel');if(!panel)return; // safe during a staggered deployment
@@ -127,20 +192,10 @@ function initEnhance(){
  for(const d of ENHANCE_DETAILS)detail.append(new Option(d,d));
  detail.value='Standard';
  let prepared=null,previous=null,busy=false,epoch=0;
- const rules=$('enhanceRules');
- let provider;try{provider=createEnhanceProvider({onStatus:s=>status.textContent=s});}catch{provider={available:false,cancel:()=>{},generate:()=>Promise.reject(Error('Invalid provider configuration.'))};}
+ const provider=textService('custom',s=>status.textContent=s);
  $('enhanceProviderNote').textContent=provider.available?'Perchance opens a small service window and returns the description here. Review it before Apply.':'Manual generation remains available.';
  $('enhancePrepare').textContent=provider.available?'✦ Enhance':'✦ Prepare enhancement';
- const opts=()=>({scope:scope.value,input:input.value,genre:genre.value,detail:detail.value,subjectType:scope.value==='action'?idea.director.slots.find(s=>s.id===active)?.type:undefined,rules:rules.value});
- function getSceneRules(){
-  const applied=idea.director.background.kind==='environment'&&idea.narrative.environment.length>0;
-  const sceneType=$('mode').value==='auto'?(applied?idea.narrative.sceneType||'':''):$('mode').value;
-  const grammar=data?.scenes.find(s=>s.id===sceneType);
-  let family=$('family').value==='auto'?(applied?idea.narrative.family||'':''):$('family').value;
-  if(family&&grammar&&!grammar.worlds.includes(family))family='';
-  const world=data?.worlds.find(w=>w.id===family);
-  return narrativeRules(idea,{sceneType,family,sceneLabel:grammar?.label,familyLabel:world?.label,world});
- }
+ const opts=()=>({scope:scope.value,input:input.value,genre:genre.value,detail:detail.value,subjectType:scope.value==='action'?idea.director.slots.find(s=>s.id===active)?.type:undefined});
  const signature=(x,id)=>JSON.stringify([x,id]);
  function refresh(){
    const selected=ENHANCE_SCOPES.find(s=>s.id===scope.value),isAction=selected?.target==='action';
@@ -148,7 +203,7 @@ function initEnhance(){
    if(busy&&prepared&&prepared.signature!==signature(current,targetId)){epoch++;provider.cancel('Selection changed.');busy=false;status.textContent='Selection changed. Generate again.';}
    const max=isAction?240:1000;result.maxLength=max;
    $('enhanceLength').textContent=result.value.length+' / '+max;
-   $('enhancePrepare').disabled=busy||!input.value.trim()||(isAction&&!current.subjectType);
+   $('enhancePrepare').disabled=busy||aiOwner==='enrich'||!input.value.trim()||(isAction&&!current.subjectType);
    $('enhanceRegenerate').disabled=$('enhancePrepare').disabled;
    $('enhanceCancel').hidden=!busy;
    $('enhanceApply').disabled=busy||!result.value.trim()||result.value.trim().length>max||!input.value.trim()||(isAction&&!current.subjectType)||!!(prepared&&prepared.signature!==signature(current,targetId));
@@ -184,14 +239,6 @@ function initEnhance(){
    }catch(e){status.textContent=e.message;refresh();}
  }
  for(const el of [scope,genre,detail])el.addEventListener('change',invalidate);
- rules.addEventListener('input',invalidate);
- $('importRules').onclick=()=>{
-  const text=getSceneRules();
-  if(!text){status.textContent='No narrative context selected yet. Choose a scene type or world family, or generate an idea first.';return;}
-  if(rules.value.trim()&&rules.value.trim()!==text&&!window.confirm('Replace the current rules with scene context?'))return;
-  rules.value=text;invalidate();status.textContent='Narrative context copied into Rules. Edit or clear it freely.';
- };
- $('clearRules').onclick=()=>{rules.value='';invalidate();status.textContent='Rules cleared. Free interpretation.';};
  input.addEventListener('input',invalidate);
  result.addEventListener('input',refresh);
  $('enhancePrepare').onclick=()=>prepare(false);
@@ -212,3 +259,4 @@ function initEnhance(){
  refresh();
 }
 initEnhance();
+initEnrich();
