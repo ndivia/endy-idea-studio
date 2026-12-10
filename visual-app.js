@@ -1,5 +1,5 @@
 import {loadData} from './core/loader.js';
-import {createEnhanceProvider} from './core/enhance-provider.js?v=diag3';
+import {createRuntimeProvider} from './core/runtime-provider.js?v=hybrid1';
 import {generateScene,familyOptions} from './core/scene-engine.js';
 import {randomSeed} from './core/randomizer.js';
 import {VERSION,TYPES,LABELS,RATIOS,FRAMES,CAMERAS,LIGHTS,COLORS,BACKGROUNDS,createIdea,addSlot,removeSlot,updateSlot,setFrame,setRatio,defaultSlotY,setBackground,fromGenerated,compileIdea,serializeIdea,parseIdea,ENHANCE_SCOPES,ENHANCE_GENRES,ENHANCE_DETAILS,buildEnhanceInstruction,applyEnhancedIdea,buildEnrichInstruction} from './core/visual-studio.js?v=enrich1';
@@ -121,11 +121,11 @@ try{data=await loadData();for(const t of data.scenes)$('mode').append(new Option
 /* One native text service, two independent user-facing operations. */
 let aiOwner=null,aiStatus=()=>{};
 let sharedProvider;
-try{sharedProvider=createEnhanceProvider({onStatus:s=>aiStatus(s)});}
+try{sharedProvider=createRuntimeProvider({onStatus:s=>aiStatus(s)});}
 catch{sharedProvider={available:false,cancel:()=>{},generate:()=>Promise.reject(Error('Invalid provider configuration.'))};}
 function textService(owner,onStatus){
  return {
-  available:sharedProvider.available,
+  available:sharedProvider.available,kind:sharedProvider.kind,
   generate(instruction,max){
    if(aiOwner)return Promise.reject(Error('Another AI request is running. Finish or cancel it first.'));
    aiOwner=owner;aiStatus=onStatus;
@@ -193,7 +193,7 @@ function initEnhance(){
  detail.value='Standard';
  let prepared=null,previous=null,busy=false,epoch=0;
  const provider=textService('custom',s=>status.textContent=s);
- $('enhanceProviderNote').textContent=provider.available?'Perchance opens a small service window and returns the description here. Review it before Apply.':'Manual generation remains available.';
+ $('enhanceProviderNote').textContent=provider.available?(provider.kind==='native'?'Native Perchance AI · generation stays in this page. Review the result before Apply.':'Perchance opens a small service window and returns the description here. Review it before Apply.'):'Manual generation remains available.';
  $('enhancePrepare').textContent=provider.available?'✦ Enhance':'✦ Prepare enhancement';
  const opts=()=>({scope:scope.value,input:input.value,genre:genre.value,detail:detail.value,subjectType:scope.value==='action'?idea.director.slots.find(s=>s.id===active)?.type:undefined});
  const signature=(x,id)=>JSON.stringify([x,id]);
@@ -260,3 +260,4 @@ function initEnhance(){
 }
 initEnhance();
 initEnrich();
+const runtimeLabel=document.getElementById('runtimeLabel');if(runtimeLabel)runtimeLabel.textContent=sharedProvider.kind==='native'?'Native Perchance · DEV':'Standalone · DEV';

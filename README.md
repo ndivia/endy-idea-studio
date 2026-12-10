@@ -13,3 +13,6 @@ Tap/click empty canvas opens existing Background presets, select a thumbnail to 
 
 ### Enrich Result
 Custom Idea restores its original independent free-idea workflow, without Rules or scene import. Enrich Result sends the complete compiled original Idea contribution to the existing native Perchance text service, requesting natural English prose with every original fact preserved. The editable result is a separate session-only draft, with Copy enriched; Copy prompt and native draft export continue to use the original. A changed original invalidates the enriched result and cancels pending enrichment. Both AI actions share one local provider and cannot overlap. The existing 1000-character output and 6000-character request limit remain unchanged; an original already 1000 characters or longer is rejected rather than truncated. AI adherence is not guaranteed. No changes to native Card, Bridge or service host. Real browser and Android tests pending.
+
+### Hybrid runtime — experimental DEV only
+See [setup and acceptance](docs/HYBRID_RUNTIME_DEV.md). Native Perchance execution loads the complete app from the isolated DEV deployment. The standalone path and creative modules remain intact. Production main is not changed.
