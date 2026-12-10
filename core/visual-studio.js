@@ -103,19 +103,46 @@ export const ENHANCE_DETAILS=['Minimal','Standard','Rich'];
 // Optional editable narrative rules, not a second editor or native locks.
 export function narrativeRules(idea,selection={}){
  validateIdea(idea);
- const n=idea.narrative;
- const clean=v=>typeof v==='string'?v.trim().replace(/\s+/g,' ').slice(0,180):'';
+ const n=idea.narrative,d=idea.director;
+ const clean=(v,max=180)=>typeof v==='string'?v.trim().replace(/\s+/g,' ').replace(/[.]+$/,'').slice(0,max):'';
  const label=v=>clean(v).replace(/-/g,' ');
- const chosenScene=clean(selection.sceneType),chosenFamily=clean(selection.family);
- const scene=chosenScene||clean(n.sceneType),family=chosenFamily||clean(n.family);
- const sameContext=(!chosenScene||chosenScene===n.sceneType)&&(!chosenFamily||chosenFamily===n.family);
+ // An explicit empty selection means no context; do not silently revive a stale family.
+ const scene=Object.hasOwn(selection,'sceneType')?clean(selection.sceneType):clean(n.sceneType);
+ const family=Object.hasOwn(selection,'family')?clean(selection.family):clean(n.family);
+ const hasApplied=d.background.kind==='environment'&&!!n.environment.length&&scene===n.sceneType&&family===n.family;
  const lines=[];
- if(scene)lines.push('Keep the scene consistent with '+(clean(selection.sceneLabel)||label(scene))+' as its narrative type.');
- if(family)lines.push('Set the scene in a world consistent with '+(clean(selection.familyLabel)||label(family))+'.');
- if(sameContext&&idea.director.background.kind==='environment'){
-  if(clean(n.time))lines.push('Maintain this time of day: '+clean(n.time)+'.');
-  if(clean(n.weather))lines.push('Keep the atmospheric conditions consistent with '+clean(n.weather)+'.');
+ const world=selection.world?.id===family?selection.world:null;
+ const grammar={
+  landscape:'Develop the natural or built surroundings as a coherent landscape setting.',
+  architecture:'Emphasize plausible architectural forms, materials and spatial organization.',
+  portrait:'Use an unobtrusive setting that supports the existing portrait.',
+  action:'Describe a setting that supports the visible action.',
+  everyday:'Use credible everyday surroundings and details.',
+  narrative:'Express the situation through observable environmental details.',
+  scene:'Express the situation through observable environmental details.',
+  'still-life':'Focus on a coherent arrangement of physical surroundings and objects.',
+  macro:'Focus on small-scale textures and details.',
+  cosmic:'Maintain coherent astronomical or space-related surroundings.',
+  abstract:'Build a coherent abstract spatial setting.'
+ };
+ if(scene)lines.push(grammar[scene]||'Keep the setting consistent with '+(clean(selection.sceneLabel)||label(scene))+'.');
+ if(family){
+  const geography=clean(world?.geography);
+  lines.push(geography?'Setting: '+geography+'.':'Setting: '+(clean(selection.familyLabel)||label(family))+'.');
  }
+ if(hasApplied){
+  const details=n.environment.slice(1,4).map(v=>clean(v,140)).filter(Boolean);
+  if(details.length)lines.push('Preserve relevant existing environmental details: '+details.join('; ')+'.');
+  if(clean(n.trace,140))lines.push('Existing narrative clue: '+clean(n.trace,140)+'.');
+  if(clean(n.time))lines.push('Time of day: '+clean(n.time)+'.');
+  if(clean(n.weather))lines.push('Atmosphere: '+clean(n.weather)+'.');
+ }else if(world){
+  const examples=(Array.isArray(world.terrain)?world.terrain:[]).filter(v=>typeof v==='string'&&v.trim()).slice(0,2).map(v=>clean(v,100));
+  if(examples.length)lines.push('Possible terrain details, only where suitable: '+examples.join(' or ')+'.');
+ }
+ // Context is not a request to change composition. A tight frame limits visible scenery.
+ if(lines.length&&d.frame==='close')lines.push('Describe only surroundings plausibly visible behind the existing close-up; do not turn it into a panorama.');
+ else if(lines.length&&d.frame==='medium'&&d.slots.length)lines.push('Keep environmental detail compatible with the existing medium framing.');
  return lines.join('\n');
 }
 export function enhanceSettings(options){
@@ -136,7 +163,7 @@ export function buildEnhanceInstruction(options,variation=false){
  'Genre: '+(x.genre==='Unspecified'?'infer only what the input supports':x.genre)+'.',
  ...(x.scope.target==='action'?['Selected subject category: '+LABELS[x.subjectType]+'.']:[]),
  ...(x.rules?[
- 'Optional creative rules: interpret the following user-provided narrative constraints in fluent visual prose, not as tags or a list. Respect them as far as compatible with the requested scope and the separate ownership of character appearance, composition and artistic style. If the original idea conflicts, adapt it to the rules rather than list both. Do not copy the rules verbatim.',
+ 'Optional creative rules: use the context below to enrich the original idea with specific, mutually compatible visible details. A setting is a constraint; possible examples are suggestions, not a checklist. Do not force all examples into the description, invent contradictory geography, repeat labels or copy the rules verbatim. Keep the requested scope and existing composition intact; do not describe off-frame details.',
  'Narrative rules: '+JSON.stringify(x.rules)
  ]:['No additional narrative rules. Interpret the idea freely within the selected scope.']),
 

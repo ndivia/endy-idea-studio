@@ -2,7 +2,7 @@ import {loadData} from './core/loader.js';
 import {createEnhanceProvider} from './core/enhance-provider.js?v=diag3';
 import {generateScene,familyOptions} from './core/scene-engine.js';
 import {randomSeed} from './core/randomizer.js';
-import {VERSION,TYPES,LABELS,RATIOS,FRAMES,CAMERAS,LIGHTS,COLORS,BACKGROUNDS,createIdea,addSlot,removeSlot,updateSlot,setFrame,setRatio,defaultSlotY,setBackground,fromGenerated,compileIdea,serializeIdea,parseIdea,ENHANCE_SCOPES,ENHANCE_GENRES,ENHANCE_DETAILS,buildEnhanceInstruction,applyEnhancedIdea,narrativeRules} from './core/visual-studio.js?v=rules1';
+import {VERSION,TYPES,LABELS,RATIOS,FRAMES,CAMERAS,LIGHTS,COLORS,BACKGROUNDS,createIdea,addSlot,removeSlot,updateSlot,setFrame,setRatio,defaultSlotY,setBackground,fromGenerated,compileIdea,serializeIdea,parseIdea,ENHANCE_SCOPES,ENHANCE_GENRES,ENHANCE_DETAILS,buildEnhanceInstruction,applyEnhancedIdea,narrativeRules} from './core/visual-studio.js?v=rules2';
 const $=id=>document.getElementById(id);
 let data,idea=createIdea(),active=idea.director.slots[0].id,drag=null,emptyTap=null,picker=null;
 let enhanceRefresh=()=>{};
@@ -133,8 +133,13 @@ function initEnhance(){
  $('enhancePrepare').textContent=provider.available?'✦ Enhance':'✦ Prepare enhancement';
  const opts=()=>({scope:scope.value,input:input.value,genre:genre.value,detail:detail.value,subjectType:scope.value==='action'?idea.director.slots.find(s=>s.id===active)?.type:undefined,rules:rules.value});
  function getSceneRules(){
-  const sceneType=$('mode').value==='auto'?'':$('mode').value,family=$('family').value==='auto'?'':$('family').value;
-  return narrativeRules(idea,{sceneType,family,sceneLabel:sceneType?data?.scenes.find(s=>s.id===sceneType)?.label:'',familyLabel:family?data?.worlds.find(w=>w.id===family)?.label:''});
+  const applied=idea.director.background.kind==='environment'&&idea.narrative.environment.length>0;
+  const sceneType=$('mode').value==='auto'?(applied?idea.narrative.sceneType||'':''):$('mode').value;
+  const grammar=data?.scenes.find(s=>s.id===sceneType);
+  let family=$('family').value==='auto'?(applied?idea.narrative.family||'':''):$('family').value;
+  if(family&&grammar&&!grammar.worlds.includes(family))family='';
+  const world=data?.worlds.find(w=>w.id===family);
+  return narrativeRules(idea,{sceneType,family,sceneLabel:grammar?.label,familyLabel:world?.label,world});
  }
  const signature=(x,id)=>JSON.stringify([x,id]);
  function refresh(){
@@ -184,7 +189,7 @@ function initEnhance(){
   const text=getSceneRules();
   if(!text){status.textContent='No narrative context selected yet. Choose a scene type or world family, or generate an idea first.';return;}
   if(rules.value.trim()&&rules.value.trim()!==text&&!window.confirm('Replace the current rules with scene context?'))return;
-  rules.value=text;invalidate();status.textContent='Scene context copied into Rules. Edit or clear it freely.';
+  rules.value=text;invalidate();status.textContent='Narrative context copied into Rules. Edit or clear it freely.';
  };
  $('clearRules').onclick=()=>{rules.value='';invalidate();status.textContent='Rules cleared. Free interpretation.';};
  input.addEventListener('input',invalidate);
