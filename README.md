@@ -1,0 +1,8 @@
+# ENDY Idea Studio
+## 0.2.0-alpha.8 — unified public preview
+
+Official workspace: https://ndivia.github.io/endy-idea-studio/ . The former DEV repository is retained as a rollback snapshot. This is the complete DEV snapshot 771c2e7b0a93adec7fa9ffe70f30d4bd638ccd36, consolidated into the original repository. The original 0.1.0 is retained on archive/v0.1.0. Future development uses the dev branch of this repository.
+
+Idea Generator and Visual Director, zero-to-five individual slots, ratio/count-aware sizing, 28 SVG world previews, native Idea drafts, and Custom Idea / Enhance using the independent native Perchance text service. Successful desktop and initial Android smoke tests were reported on the old DEV address; repeat on the canonical address. The global Send to Generator control is deliberately disabled until Studio Bridge Native Send and Card integration are authorized. Copy prompt remains available. No changes to the AI transport or the shared Bridge.
+
+Run npm test. The native loader from the retired experiment remains historical and is not the active entry point. The original diagnostic host and the mobile presentation candidate remain documented.

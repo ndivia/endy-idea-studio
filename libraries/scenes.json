@@ -1,0 +1,397 @@
+[
+  {
+    "id": "landscape",
+    "label": "Landscape",
+    "min": 0,
+    "max": 5,
+    "worlds": [
+      "alpine",
+      "fjord",
+      "desert",
+      "volcanic",
+      "rainforest",
+      "polar",
+      "karst",
+      "temperate",
+      "canyon-city",
+      "forest-ruins",
+      "terraces",
+      "floating",
+      "giant-forest",
+      "crystal",
+      "alien",
+      "orbital",
+      "posthuman",
+      "mars",
+      "inverted",
+      "dream"
+    ],
+    "environment": "full",
+    "frames": [
+      {
+        "text": "a wide elevated viewpoint with overlapping depth planes",
+        "tags": [
+          "wide shot",
+          "from above"
+        ],
+        "aspectRatio": "16:9"
+      },
+      {
+        "text": "a sweeping panorama with a strong diagonal leading into the distance",
+        "tags": [
+          "panorama",
+          "wide shot"
+        ],
+        "aspectRatio": "16:9"
+      },
+      {
+        "text": "a low viewpoint emphasizing monumental scale",
+        "tags": [
+          "from below",
+          "wide shot"
+        ],
+        "aspectRatio": "16:9"
+      },
+      {
+        "text": "a balanced composition framed by natural foreground elements",
+        "tags": [
+          "wide shot",
+          "depth of field"
+        ],
+        "aspectRatio": "16:9"
+      },
+      {
+        "text": "a distant telephoto viewpoint compressing successive layers",
+        "tags": [
+          "telephoto",
+          "wide shot"
+        ],
+        "aspectRatio": "16:9"
+      }
+    ]
+  },
+  {
+    "id": "scene",
+    "label": "Narrative scene",
+    "min": 1,
+    "max": 5,
+    "worlds": [
+      "alpine",
+      "fjord",
+      "desert",
+      "volcanic",
+      "rainforest",
+      "polar",
+      "karst",
+      "temperate",
+      "canyon-city",
+      "forest-ruins",
+      "terraces",
+      "floating",
+      "giant-forest",
+      "crystal",
+      "alien",
+      "orbital",
+      "posthuman",
+      "mars",
+      "inverted",
+      "dream",
+      "urban",
+      "domestic",
+      "market",
+      "station"
+    ],
+    "environment": "full",
+    "frames": [
+      {
+        "text": "an environmental shot with a clear visual focal point",
+        "aspectRatio": "3:2",
+        "tags": [
+          "wide shot"
+        ]
+      },
+      {
+        "text": "a medium-long shot showing the subjects in context",
+        "aspectRatio": "3:2",
+        "tags": [
+          "medium shot"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "portrait",
+    "label": "Portrait",
+    "min": 1,
+    "max": 5,
+    "worlds": [
+      "alpine",
+      "fjord",
+      "desert",
+      "volcanic",
+      "rainforest",
+      "polar",
+      "karst",
+      "temperate",
+      "canyon-city",
+      "forest-ruins",
+      "terraces",
+      "floating",
+      "giant-forest",
+      "crystal",
+      "alien",
+      "orbital",
+      "posthuman",
+      "mars",
+      "inverted",
+      "dream",
+      "urban",
+      "domestic",
+      "market",
+      "station"
+    ],
+    "types": [
+      "human",
+      "animal",
+      "creature",
+      "machine"
+    ],
+    "environment": "context",
+    "frames": [
+      {
+        "text": "an eye-level close portrait with an unobtrusive background",
+        "aspectRatio": "2:3",
+        "tags": [
+          "portrait",
+          "close-up"
+        ]
+      },
+      {
+        "text": "a three-quarter portrait framed around the upper body",
+        "aspectRatio": "3:4",
+        "tags": [
+          "portrait"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "action",
+    "label": "Action",
+    "min": 1,
+    "max": 5,
+    "worlds": [
+      "alpine",
+      "fjord",
+      "desert",
+      "volcanic",
+      "rainforest",
+      "polar",
+      "karst",
+      "temperate",
+      "canyon-city",
+      "forest-ruins",
+      "terraces",
+      "floating",
+      "giant-forest",
+      "alien",
+      "orbital",
+      "posthuman",
+      "mars",
+      "inverted",
+      "dream",
+      "urban"
+    ],
+    "environment": "full",
+    "frames": [
+      {
+        "text": "a dynamic medium-long shot emphasizing the direction of movement",
+        "aspectRatio": "3:2",
+        "tags": [
+          "dynamic pose"
+        ]
+      },
+      {
+        "text": "a low viewpoint emphasizing motion and depth",
+        "aspectRatio": "16:9",
+        "tags": [
+          "from below"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "everyday",
+    "label": "Everyday life",
+    "min": 1,
+    "max": 5,
+    "worlds": [
+      "urban",
+      "domestic",
+      "market",
+      "station"
+    ],
+    "archetypes": [
+      "resident",
+      "merchant",
+      "technician"
+    ],
+    "environment": "context",
+    "frames": [
+      {
+        "text": "a candid eye-level medium shot",
+        "aspectRatio": "3:2",
+        "tags": [
+          "medium shot"
+        ]
+      },
+      {
+        "text": "a quiet observational composition with natural spacing",
+        "aspectRatio": "4:3",
+        "tags": [
+          "candid"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "architecture",
+    "label": "Architecture",
+    "min": 0,
+    "max": 5,
+    "worlds": [
+      "canyon-city",
+      "forest-ruins",
+      "terraces",
+      "orbital",
+      "posthuman",
+      "urban",
+      "domestic",
+      "market",
+      "station"
+    ],
+    "environment": "full",
+    "frames": [
+      {
+        "text": "a wide architectural view with clear vertical lines",
+        "aspectRatio": "3:2",
+        "tags": [
+          "architecture",
+          "wide shot"
+        ]
+      },
+      {
+        "text": "a carefully aligned view along the main structural axis",
+        "aspectRatio": "4:3",
+        "tags": [
+          "architecture",
+          "symmetry"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "still-life",
+    "label": "Still life",
+    "min": 0,
+    "max": 0,
+    "worlds": [
+      "tabletop"
+    ],
+    "environment": "object",
+    "frames": [
+      {
+        "text": "a balanced tabletop composition viewed slightly from above",
+        "aspectRatio": "4:3",
+        "tags": [
+          "still life"
+        ]
+      },
+      {
+        "text": "a close still-life arrangement at table height",
+        "aspectRatio": "3:2",
+        "tags": [
+          "still life"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "macro",
+    "label": "Macro",
+    "min": 0,
+    "max": 0,
+    "worlds": [
+      "botanical"
+    ],
+    "environment": "object",
+    "frames": [
+      {
+        "text": "an extreme close-up with a narrow plane of focus",
+        "aspectRatio": "3:2",
+        "tags": [
+          "macro"
+        ]
+      },
+      {
+        "text": "a close view emphasizing tiny surface structures",
+        "aspectRatio": "4:3",
+        "tags": [
+          "macro"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cosmic",
+    "label": "Cosmic",
+    "min": 0,
+    "max": 0,
+    "worlds": [
+      "deep-space"
+    ],
+    "environment": "object",
+    "frames": [
+      {
+        "text": "a vast panoramic view emphasizing astronomical scale",
+        "aspectRatio": "16:9",
+        "tags": [
+          "space"
+        ]
+      },
+      {
+        "text": "an asymmetrical view with the celestial object off center",
+        "aspectRatio": "3:2",
+        "tags": [
+          "space"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "abstract",
+    "label": "Abstract",
+    "min": 0,
+    "max": 0,
+    "worlds": [
+      "geometry"
+    ],
+    "environment": "object",
+    "frames": [
+      {
+        "text": "a layered composition emphasizing rhythm and negative space",
+        "aspectRatio": "1:1",
+        "tags": [
+          "abstract"
+        ]
+      },
+      {
+        "text": "a close composition based on overlapping geometric forms",
+        "aspectRatio": "3:2",
+        "tags": [
+          "abstract"
+        ]
+      }
+    ]
+  }
+]
