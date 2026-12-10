@@ -2,9 +2,10 @@ import {loadData} from './core/loader.js';
 import {createEnhanceProvider} from './core/enhance-provider.js?v=diag3';
 import {generateScene,familyOptions} from './core/scene-engine.js';
 import {randomSeed} from './core/randomizer.js';
-import {VERSION,TYPES,LABELS,RATIOS,FRAMES,CAMERAS,LIGHTS,COLORS,BACKGROUNDS,createIdea,addSlot,removeSlot,updateSlot,setFrame,setRatio,defaultSlotY,setBackground,fromGenerated,compileIdea,serializeIdea,parseIdea,ENHANCE_SCOPES,ENHANCE_GENRES,ENHANCE_DETAILS,buildEnhanceInstruction,applyEnhancedIdea} from './core/visual-studio.js';
+import {VERSION,TYPES,LABELS,RATIOS,FRAMES,CAMERAS,LIGHTS,COLORS,BACKGROUNDS,createIdea,addSlot,removeSlot,updateSlot,setFrame,setRatio,defaultSlotY,setBackground,fromGenerated,compileIdea,serializeIdea,parseIdea,ENHANCE_SCOPES,ENHANCE_GENRES,ENHANCE_DETAILS,buildEnhanceInstruction,applyEnhancedIdea,creativeConstraints} from './core/visual-studio.js?v=guided1';
 const $=id=>document.getElementById(id);
 let data,idea=createIdea(),active=idea.director.slots[0].id,drag=null,emptyTap=null,picker=null;
+let enhanceRefresh=()=>{};
 const svg=$('canvas'),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const notify=s=>{$('warning').textContent=s||'';};
 function action(fn){try{fn();notify('');}catch(e){notify(e.message);}}
@@ -74,7 +75,7 @@ function renderCanvas(){const d=idea.director,[W,H]=dim();svg.setAttribute('view
 }
 function renderSlots(){const d=idea.director;$('slots').replaceChildren(...d.slots.map(s=>{const b=button(s.id+' · '+LABELS[s.type],()=>{active=s.id;render();});b.setAttribute('aria-pressed',String(active===s.id));return b;}));const s=d.slots.find(s=>s.id===active);$('slotEditor').hidden=!s;$('add').disabled=d.slots.length>=5;$('slotCount').textContent=d.slots.length+' / 5 subjects';$('slotSummary').textContent=s?s.id+' · Subject details':'Subject details';$('remove').disabled=!s;$('clearGroup').hidden=!d.collective;if(s){$('slotType').value=s.type;$('depth').value=s.depth;$('size').value=s.size;$('sizeValue').value=Math.round(s.size)+'%';$('action').value=s.action;}else active=null;}
 function renderPrompt(){try{$('prompt').value=compileIdea(idea);}catch(e){notify(e.message);}}
-function render(){const d=idea.director,n=idea.narrative;renderCanvas();renderSlots();for(const [id,v] of [['ratios',d.ratio],['frames',d.frame],['backgrounds',d.background.id],['cameras',d.camera],['lights',d.light],['swatches1',d.background.a],['swatches2',d.background.b]])selection(id,v);$('ratioValue').textContent=d.ratio;$('canvasRatio').textContent=d.ratio;$('frameValue').textContent=FRAMES.find(f=>f.id===d.frame)?.name??d.frame;$('backgroundValue').textContent=BACKGROUNDS.find(b=>b.id===d.background.id)?.name??d.background.name;$('cameraValue').textContent=d.camera;$('lightValue').textContent=d.light;$('colorControls').hidden=d.background.kind==='environment';$('secondaryColors').hidden=d.background.kind==='solid';$('color1').value=d.background.a;$('color2').value=d.background.b;$('narrativeSummary').textContent=n.environment.length?n.environment.join(' · ')+(n.trace?' · '+n.trace:''):'No narrative generated. Start with a simple background or generate an idea.';renderWorldReference();$('canvasHint').textContent=d.background.kind==='environment'?'Tap background to edit · drag a subject to move it. Environment preview is schematic.':'Tap background to edit · drag a subject to move it. Simple backgrounds exclude narrative environment and contextual actions.';renderPrompt();}
+function render(){const d=idea.director,n=idea.narrative;renderCanvas();renderSlots();for(const [id,v] of [['ratios',d.ratio],['frames',d.frame],['backgrounds',d.background.id],['cameras',d.camera],['lights',d.light],['swatches1',d.background.a],['swatches2',d.background.b]])selection(id,v);$('ratioValue').textContent=d.ratio;$('canvasRatio').textContent=d.ratio;$('frameValue').textContent=FRAMES.find(f=>f.id===d.frame)?.name??d.frame;$('backgroundValue').textContent=BACKGROUNDS.find(b=>b.id===d.background.id)?.name??d.background.name;$('cameraValue').textContent=d.camera;$('lightValue').textContent=d.light;$('colorControls').hidden=d.background.kind==='environment';$('secondaryColors').hidden=d.background.kind==='solid';$('color1').value=d.background.a;$('color2').value=d.background.b;$('narrativeSummary').textContent=n.environment.length?n.environment.join(' · ')+(n.trace?' · '+n.trace:''):'No narrative generated. Start with a simple background or generate an idea.';renderWorldReference();$('canvasHint').textContent=d.background.kind==='environment'?'Tap background to edit · drag a subject to move it. Environment preview is schematic.':'Tap background to edit · drag a subject to move it. Simple backgrounds exclude narrative environment and contextual actions.';renderPrompt();enhanceRefresh();}
 function patch(p){if(active)action(()=>{idea=updateSlot(idea,active,p);render();});}
 function move(x,y){patch({x,y});}
 function coord(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const matrix=svg.getScreenCTM();if(!matrix)return null;const q=p.matrixTransform(matrix.inverse()),[W,H]=dim();return {x:q.x/W*100,y:q.y/H*100};}
@@ -117,7 +118,7 @@ $('load').onclick=()=>$('file').click();$('file').onchange=async()=>{try{const f
 buildPresets();for(const section of document.querySelectorAll('.preset-section'))section.addEventListener('toggle',()=>{if(section.open)for(const other of document.querySelectorAll('.preset-section'))if(other!==section)other.open=false;});render();
 try{data=await loadData();for(const t of data.scenes)$('mode').append(new Option(t.label,t.id));for(const g of data.groups)$('group').append(new Option(g.label,g.id));syncFamilies();$('generate').disabled=false;$('status').textContent='Ready · '+VERSION;}catch(e){$('status').textContent='Visual Director ready';notify('Narrative libraries unavailable: '+e.message);}
 
-/* Enhancement preview — no external request or shared Bridge. */
+/* Enhancement — independent text service; no shared Bridge. */
 function initEnhance(){
  const panel=$('enhancePanel');if(!panel)return; // safe during a staggered deployment
  const scope=$('enhanceScope'),input=$('enhanceInput'),result=$('enhanceResult'),genre=$('enhanceGenre'),detail=$('enhanceDetail'),instruction=$('enhanceInstruction'),status=$('enhanceStatus');
@@ -126,21 +127,50 @@ function initEnhance(){
  for(const d of ENHANCE_DETAILS)detail.append(new Option(d,d));
  detail.value='Standard';
  let prepared=null,previous=null,busy=false,epoch=0;
+ const mode=$('enhanceMode'),constraintsPanel=$('enhanceConstraints'),constraintRows=$('constraintRows'),locks=new Set();let rowSignature='';
  let provider;try{provider=createEnhanceProvider({onStatus:s=>status.textContent=s});}catch{provider={available:false,cancel:()=>{},generate:()=>Promise.reject(Error('Invalid provider configuration.'))};}
  $('enhanceProviderNote').textContent=provider.available?'Perchance opens a small service window and returns the description here. Review it before Apply.':'Manual generation remains available.';
  $('enhancePrepare').textContent=provider.available?'✦ Enhance':'✦ Prepare enhancement';
- const opts=()=>({scope:scope.value,input:input.value,genre:genre.value,detail:detail.value,subjectType:idea.director.slots.find(s=>s.id===active)?.type});
+ const rows=()=>creativeConstraints(idea);
+ const opts=()=>({scope:scope.value,input:input.value,genre:genre.value,detail:detail.value,subjectType:scope.value==='action'?idea.director.slots.find(s=>s.id===active)?.type:undefined,constraints:mode.value==='guided'?rows().filter(r=>r.available&&locks.has(r.id)):[]});
+ function renderConstraints(){
+  const guided=mode.value==='guided',list=rows();
+  constraintsPanel.hidden=!guided;
+  const count=list.filter(r=>r.available&&locks.has(r.id)).length;
+  $('constraintCount').textContent=count+' active';
+  $('constraintHint').textContent=count?'Selected values are used as context, not as output tags.':'Choose one or more constraints, or switch to Free.';
+  const sig=JSON.stringify(list);
+  if(sig!==rowSignature){
+   rowSignature=sig;
+   constraintRows.replaceChildren(...list.map(r=>{
+    const label=document.createElement('label');label.className='constraint-row';
+    const box=document.createElement('input');box.type='checkbox';box.dataset.constraint=r.id;
+    const name=document.createElement('span');name.className='constraint-name';name.textContent=r.label;
+    const val=document.createElement('span');val.className='constraint-value';val.textContent=r.value;
+    box.onchange=()=>{if(box.checked)locks.add(r.id);else locks.delete(r.id);invalidate();};
+    label.append(box,name,val);return label;
+   }));
+  }
+  for(const box of constraintRows.querySelectorAll('input')){
+   const r=list.find(x=>x.id===box.dataset.constraint);
+   box.disabled=!r.available;box.checked=r.available&&locks.has(r.id);
+  }
+  $('constraintAll').disabled=list.every(r=>!r.available||locks.has(r.id));
+  $('constraintClear').disabled=locks.size===0;
+ }
+
  const signature=(x,id)=>JSON.stringify([x,id]);
  function refresh(){
+   renderConstraints();
    const selected=ENHANCE_SCOPES.find(s=>s.id===scope.value),isAction=selected?.target==='action';
-   const current=opts(),targetId=isAction?active:null;
+   const current=opts(),targetId=isAction?active:null,needsLocks=mode.value==='guided'&&!current.constraints.length;
    if(busy&&prepared&&prepared.signature!==signature(current,targetId)){epoch++;provider.cancel('Selection changed.');busy=false;status.textContent='Selection changed. Generate again.';}
    const max=isAction?240:1000;result.maxLength=max;
    $('enhanceLength').textContent=result.value.length+' / '+max;
-   $('enhancePrepare').disabled=busy||!input.value.trim()||(isAction&&!current.subjectType);
+   $('enhancePrepare').disabled=busy||needsLocks||!input.value.trim()||(isAction&&!current.subjectType);
    $('enhanceRegenerate').disabled=$('enhancePrepare').disabled;
    $('enhanceCancel').hidden=!busy;
-   $('enhanceApply').disabled=busy||!result.value.trim()||result.value.trim().length>max||!input.value.trim()||(isAction&&!current.subjectType)||!!(prepared&&prepared.signature!==signature(current,targetId));
+   $('enhanceApply').disabled=busy||needsLocks||!result.value.trim()||result.value.trim().length>max||!input.value.trim()||(isAction&&!current.subjectType)||!!(prepared&&prepared.signature!==signature(current,targetId));
    $('enhanceUndo').hidden=!previous;
    $('enhanceTarget').textContent=isAction?(active?'Selected subject: '+active:'Select a subject in the canvas first.'):'Only the selected creative scope is replaced.';
  }
@@ -154,6 +184,7 @@ function initEnhance(){
  async function prepare(variation){
    try{
      const x=opts(),id=scope.value==='action'?active:null;
+     if(mode.value==='guided'&&!x.constraints.length)throw Error('Choose a constraint or switch to Free.');
      instruction.value=buildEnhanceInstruction(x,variation);
      prepared={signature:signature(x,id),id};
      $('enhanceTransfer').hidden=false;
@@ -172,7 +203,9 @@ function initEnhance(){
      refresh();
    }catch(e){status.textContent=e.message;refresh();}
  }
- for(const el of [scope,genre,detail])el.addEventListener('change',invalidate);
+ for(const el of [scope,genre,detail,mode])el.addEventListener('change',()=>{if(el===mode&&mode.value==='guided')constraintsPanel.open=true;invalidate();});
+ $('constraintAll').onclick=()=>{for(const r of rows())if(r.available)locks.add(r.id);invalidate();};
+ $('constraintClear').onclick=()=>{locks.clear();invalidate();};
  input.addEventListener('input',invalidate);
  result.addEventListener('input',refresh);
  $('enhancePrepare').onclick=()=>prepare(false);
@@ -182,6 +215,7 @@ function initEnhance(){
  $('enhanceApply').onclick=()=>{try{
    const x=opts(),id=scope.value==='action'?active:null;
    if(prepared&&prepared.signature!==signature(x,id))throw Error('The selected subject or options changed. Prepare again.');
+   if(mode.value==='guided'&&!x.constraints.length)throw Error('Choose a constraint or switch to Free.');
    const next=applyEnhancedIdea(idea,x,result.value,id);
    previous={before:JSON.parse(JSON.stringify(idea)),afterSnapshot:JSON.stringify(next)};idea=next;render();status.textContent='Applied to current Idea. Check the prompt and canvas.';refresh();
  }catch(e){status.textContent=e.message;refresh();}};
@@ -189,6 +223,7 @@ function initEnhance(){
  // Rendering may change the selected slot. Refresh only, never discard edits implicitly.
  panel.addEventListener('toggle',refresh);
  document.addEventListener('click',()=>{if(panel.open)refresh();});
+ enhanceRefresh=refresh;
  refresh();
 }
 initEnhance();

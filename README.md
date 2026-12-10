@@ -10,3 +10,6 @@ Run npm test. The native loader from the retired experiment remains historical a
 ### Direct composition — development candidate
 
 Tap/click empty canvas opens existing Background presets, select a thumbnail to apply and close, drag a subject directly to move it. The five compact canvas shortcuts open the same preset contents in a native modal; the original inspector controls remain available. No duplicate preset data. Preview proportions are not generation resolution. Subject resize handles and context actions are future increments. Desktop and Android browser acceptance pending. No bridge or AI transport changes.
+
+### Guided Custom Idea
+Free is default; Guided opt-in constraints use the applied native scene. The AI receives semantic context and returns prose, not tags. Available parameters are selectable individually. Simple backdrop constraint is unavailable because narrative Apply switches to the narrative environment. Scene/world/time/weather metadata and source light are retained when selected; all composition controls and population remain native. Changed constraints invalidate pending results. No Bridge or provider changes. Browser and actual AI adherence require testing.
