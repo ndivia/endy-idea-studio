@@ -63,7 +63,6 @@ function buildPresets(){
  for(const l of LIGHTS)thumb('lights',l,l,rect(0,0,120,80,'#303a45')+'<circle cx="60" cy="40" r="19" fill="#9ba8b5"/>'+lightMarkup(l,120,80),()=>selectPreset('lights',()=>{idea.director.light=l;}));
  for(const [name,color] of COLORS)for(const k of [1,2]){const b=button('',()=>{idea.director.background[k===1?'a':'b']=color;render();});b.style.background=color;b.dataset.key=color;b.title=name;b.setAttribute('aria-label',name);$('swatches'+k).append(b);}
  for(const t of TYPES)$('slotType').append(new Option(LABELS[t],t));
- for(let i=0;i<9;i++){const x=[17,50,83][i%3],y=[17,50,83][Math.floor(i/3)];const b=button(['↖','↑','↗','←','•','→','↙','↓','↘'][i],()=>move(x,y));b.setAttribute('aria-label','Place slot at '+['upper left','upper center','upper right','middle left','center','middle right','lower left','lower center','lower right'][i]);$('moveGrid').append(b);}
 }
 function dim(){const [a,b]=idea.director.ratio.split(':').map(Number);return a>=b?[640,640*b/a]:[640*a/b,640];}
 function renderCanvas(){const d=idea.director,[W,H]=dim();svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.style.maxWidth=Math.min(100,W/H*100*1.1)+'%';const world=d.background.kind==='environment'&&data?.worlds.find(w=>w.id===idea.narrative.family);
