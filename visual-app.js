@@ -4,7 +4,7 @@ import {generateScene} from './core/scene-engine.js';
 import {randomSeed} from './core/randomizer.js';
 import {VERSION,TYPES,LABELS,RATIOS,FRAMES,CAMERAS,LIGHTS,COLORS,BACKGROUNDS,createIdea,addSlot,removeSlot,updateSlot,setFrame,setRatio,defaultSlotY,setBackground,applyGeneratedBackground,compileIdea,serializeIdea,parseIdea,ENHANCE_SCOPES,ENHANCE_GENRES,ENHANCE_DETAILS,buildEnhanceInstruction,applyEnhancedIdea,buildEnrichInstruction} from './core/visual-studio.js?v=canvas1';
 const $=id=>document.getElementById(id);
-let data,idea=createIdea(),active=idea.director.slots[0].id,drag=null,emptyTap=null,picker=null;
+let data,idea=createIdea(),active=idea.director.slots[0].id,drag=null,picker=null;
 let enhanceRefresh=()=>{},enrichRefresh=()=>{};
 const svg=$('canvas'),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const notify=s=>{$('warning').textContent=s||'';};
@@ -84,30 +84,25 @@ function render(){const d=idea.director,n=idea.narrative;renderCanvas();renderSl
  $('generate').title=env&&world?'Generate another environment in this family; keep composition':'Generate a random world background; keep composition';
  $('colorControls').hidden=env;$('secondaryColors').hidden=d.background.kind==='solid';$('color1').value=d.background.a;$('color2').value=d.background.b;
  $('restoreEnvironment').hidden=env||!n.environment.length;
- $('canvasHint').textContent=env?'Tap background to edit · drag a subject to move it. Family illustration is a reference, not the generated scene.':'Tap background to edit · drag a subject to move it. Simple backgrounds exclude environmental narrative and contextual actions.';
+ $('canvasHint').textContent=env?'Use Background to edit · drag a subject to move it. Family illustration is a reference, not the generated scene.':'Use Background to edit · drag a subject to move it. Simple backgrounds exclude environmental narrative and contextual actions.';
  renderPrompt();enhanceRefresh();}
 function patch(p){if(active)action(()=>{idea=updateSlot(idea,active,p);render();});}
 function move(x,y){patch({x,y});}
 function coord(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const matrix=svg.getScreenCTM();if(!matrix)return null;const q=p.matrixTransform(matrix.inverse()),[W,H]=dim();return {x:q.x/W*100,y:q.y/H*100};}
 svg.addEventListener('pointerdown',e=>{
- if(e.button!==0||!e.isPrimary||drag||emptyTap)return;
- const hit=e.target.closest('[data-slot]'),p=coord(e);if(!p)return;
- if(!hit){
-  if(p.x<0||p.x>100||p.y<0||p.y>100)return;
-  emptyTap={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};svg.setPointerCapture(e.pointerId);e.preventDefault();return;
- }
+ if(e.button!==0||!e.isPrimary||drag)return;
+ const hit=e.target.closest('[data-slot]');if(!hit)return;
+ const p=coord(e);if(!p)return;
  active=hit.dataset.slot;const s=idea.director.slots.find(s=>s.id===active);if(!s)return;
  drag={id:e.pointerId,offsetX:s.x-p.x,offsetY:s.y-p.y};svg.setPointerCapture(e.pointerId);render();e.preventDefault();
 });
 svg.addEventListener('pointermove',e=>{
- if(emptyTap?.id===e.pointerId&&Math.hypot(e.clientX-emptyTap.x,e.clientY-emptyTap.y)>10)emptyTap.moved=true;
  if(!drag||drag.id!==e.pointerId)return;const p=coord(e);if(p)move(p.x+drag.offsetX,p.y+drag.offsetY);
 });
 svg.addEventListener('pointerup',e=>{
- if(emptyTap?.id===e.pointerId){const tap=emptyTap;emptyTap=null;const p=coord(e);if(!tap.moved&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<=10&&p&&p.x>=0&&p.x<=100&&p.y>=0&&p.y<=100)openPicker('backgrounds',svg);}
  if(drag?.id===e.pointerId)drag=null;
 });
-for(const evt of ['pointercancel','lostpointercapture'])svg.addEventListener(evt,e=>{if(drag?.id===e.pointerId)drag=null;if(emptyTap?.id===e.pointerId)emptyTap=null;});
+for(const evt of ['pointercancel','lostpointercapture'])svg.addEventListener(evt,e=>{if(drag?.id===e.pointerId)drag=null;});
 svg.addEventListener('keydown',e=>{const v={ArrowLeft:[-2,0],ArrowRight:[2,0],ArrowUp:[0,-2],ArrowDown:[0,2]}[e.key];const s=idea.director.slots.find(s=>s.id===active);if(v&&s){e.preventDefault();move(s.x+v[0],s.y+v[1]);}});
 $('grid').onchange=renderCanvas;$('add').onclick=()=>action(()=>{idea=addSlot(idea);active=idea.director.slots.at(-1).id;render();});$('remove').onclick=()=>action(()=>{idea=removeSlot(idea,active);active=idea.director.slots[0]?.id??null;render();});$('clearGroup').onclick=()=>{idea.director.collective=null;render();};
 $('slotType').onchange=()=>patch({type:$('slotType').value});$('depth').onchange=()=>patch({depth:$('depth').value});$('size').oninput=()=>patch({size:Number($('size').value)});$('action').onchange=()=>patch({action:$('action').value});
