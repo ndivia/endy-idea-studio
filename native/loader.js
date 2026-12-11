@@ -36,7 +36,7 @@
    if(clone.tagName==='LINK')clone.href=new URL(el.getAttribute('href'),BASE).href;
    document.head.append(clone);
   }
-  document.title='ENDY Idea Studio — Native DEV';document.documentElement.lang='en';
+  document.title=doc.title;document.documentElement.lang='en';
   if(!document.querySelector('meta[name="viewport"]')){
    const meta=document.createElement('meta');meta.name='viewport';meta.content='width=device-width, initial-scale=1';document.head.append(meta);
   }
