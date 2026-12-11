@@ -16,3 +16,6 @@ Custom Idea restores its original independent free-idea workflow, without Rules 
 
 ### Hybrid runtime — experimental DEV only
 See [setup and acceptance](docs/HYBRID_RUNTIME_DEV.md). Native Perchance execution loads the complete app from the isolated DEV deployment. The standalone path and creative modules remain intact. Production main is not changed.
+
+### Simplicity First — single composition workspace (DEV)
+No Idea Generator / Visual Director tabs or duplicate inspector. The canvas is the sole composition control surface; the existing preset controls live in one modal each. World families move into Background and apply immediately. Generate idea randomizes a world background (same family when one is active), without replacing slots, actions, relationships, collective from older drafts, framing, camera, ratio, or explicit main light. Legacy collective creation and population/scene type/advanced generation controls are not exposed; their engines and old drafts remain. Existing family SVGs are canvas references, not generated scenery. A previously applied environment can be restored after switching to a simple backdrop. Framing changes adaptive default subject sizes but preserves manual size/placement overrides. Custom Idea and Enrich Result are unchanged. No Card, Bridge, library, or stable changes. Browser acceptance pending.

@@ -35,11 +35,21 @@ export function createIdea(){return {version:1,nextId:2,narrative:{sceneType:nul
 export function addSlot(idea,type='human'){if(!TYPES.includes(type))throw Error('Invalid slot type');const n=copy(idea);if(n.director.slots.length>=5)throw Error('Maximum five individual slots');const s=newSlot(n.nextId++,type,50,n.director.frame,n.director.ratio,n.director.slots.length+1);const slots=n.director.slots;const candidates=[25,75,50,10,90,35,65,20,80];const distance=x=>slots.length?Math.min(...slots.map(p=>Math.abs(p.x-x))):100;s.x=candidates.reduce((best,x)=>distance(x)>distance(best)?x:best,50);slots.push(s);return fitDefaults(idea,n);}
 export function removeSlot(idea,id){const n=copy(idea);n.director.slots=n.director.slots.filter(s=>s.id!==id);n.director.relationships=n.director.relationships.filter(r=>!r.subjectIds.includes(id));return fitDefaults(idea,n);}
 export function updateSlot(idea,id,patch){const n=copy(idea),s=n.director.slots.find(s=>s.id===id);if(!s)throw Error('Unknown slot');if('x'in patch)s.x=clamp(Number(patch.x),0,100);if('y'in patch)s.y=clamp(Number(patch.y),0,100);if('size'in patch)s.size=clamp(Number(patch.size),12,260);if('depth'in patch)s.depth=patch.depth;if('action'in patch)s.action=String(patch.action).slice(0,240);if('type'in patch&&patch.type!==s.type){if(!TYPES.includes(patch.type))throw Error('Invalid slot type');s.type=patch.type;s.action='';n.director.relationships=n.director.relationships.filter(r=>!r.subjectIds.includes(id));}return validateIdea(n);}
-export function setFrame(idea,id){const n=copy(idea);if(!FRAMES.some(x=>x.id===id))throw Error('Unknown framing');n.director.frame=id;for(const s of n.director.slots){s.size=defaultSlotSize(id,n.director.ratio,n.director.slots.length);s.y=defaultSlotY(s.size);}return n;}
+export function setFrame(idea,id){if(!FRAMES.some(x=>x.id===id))throw Error('Unknown framing');const n=copy(idea);n.director.frame=id;return fitDefaults(idea,n);}
 export function setBackground(idea,id){const n=copy(idea);n.director.background=backgroundPreset(id);return n;}
+function generatedNarrative(scene){
+ const w=scene.world,a=scene.atmosphere;
+ return {sceneType:scene.sceneType,family:w.id,seed:scene.seed,environment:[w.geography,w.terrain,w.water,w.landmark,scene.composition.foreground?scene.composition.foreground+' in the foreground':null,scene.composition.background?scene.composition.background+' in the background':null].filter(Boolean),trace:scene.narrative.trace??'',time:a.time??'',weather:a.weather??'',sourceLight:a.light??''};
+}
+export function applyGeneratedBackground(idea,scene){
+ const n=copy(idea);
+ n.narrative=generatedNarrative(scene);
+ n.director.background=backgroundPreset('environment');
+ return validateIdea(n);
+}
 export function fromGenerated(idea,scene,preserve=false){
- const n=copy(idea),d=n.director,w=scene.world,a=scene.atmosphere;
- n.narrative={sceneType:scene.sceneType,family:w.id,seed:scene.seed,environment:[w.geography,w.terrain,w.water,w.landmark,scene.composition.foreground?scene.composition.foreground+' in the foreground':null,scene.composition.background?scene.composition.background+' in the background':null].filter(Boolean),trace:scene.narrative.trace??'',time:a.time??'',weather:a.weather??'',sourceLight:a.light??''};
+ const n=copy(idea),d=n.director;
+ n.narrative=generatedNarrative(scene);
  const frame=scene.sceneType==='portrait'?'medium':['landscape','architecture','cosmic','abstract'].includes(scene.sceneType)?'wide':['macro','still-life'].includes(scene.sceneType)?'close':'full';
  const oldSlots=[...d.slots],used=new Set(),ids={};const count=scene.subjects.length;
  d.background=backgroundPreset('environment');if(!preserve){d.ratio=RATIOS.includes(scene.composition.aspectRatio)?scene.composition.aspectRatio:'3:2';d.frame=frame;d.camera=/elevated|from above/i.test(scene.composition.framing)?'High angle':/low viewpoint/i.test(scene.composition.framing)?'Low angle':'Eye level';d.light='Natural / unspecified';}
